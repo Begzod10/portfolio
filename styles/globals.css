@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+
+
+body {
+  font-family: var(--font-open), sans-serif;
+  background: var(--color-background);
+}
+
+@theme {
+  --container-margin: 100px;
+  --container-gap: 20px;
+  --grid-cols: 12;
+  --container-max: 1440px;
+}
+
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* add desktop-first variants (max-width). Define big → small */
+@custom-variant xl-max (@media (max-width: 1279px));
+@custom-variant lg-max (@media (max-width: 1023px));
+@custom-variant md-max (@media (max-width: 767px));
+@custom-variant sm-max (@media (max-width: 639px));
+
+
+@theme {
+  --color-primary: #0D0D0D;        /* твой Primary */
+  --color-background: #0D1117;    /* Background */
+  --color-surface: #161B22;       /* Surface */
+  --color-border: #30363D;        /* Border */
+
+  --color-primary-text: #E0E0E0;  /* Primary Text */
+  --color-secondary-text: #ADBAC7;
+  --color-muted-text: #8B949E;
+  --color-inverse-text: #0D1117;
+  --color-link: #58A6FF;
+  --color-link-hover: #79C0FF;
+  --color-link-active: #1F6FEB;
+
+  --color-info: #79C0FF;          /* голубой */
+  --color-success: #3FB950;       /* зелёный */
+  --color-warning: #D29922;       /* жёлтый */
+  --color-error: #F85149;         /* красный */
+}
+
+@layer utilities {
+    .section-header {
+        @apply mx-auto border border-(--color-border) py-[5px] px-[30px] rounded-3xl w-fit h-fit text-(--color-primary-text);
+    }
+
+}

@@ -1,0 +1,430 @@
+[
+  {
+    "id": "gennis",
+    "title": "\uD83C\uDF93 Gennis — Education Center Management System",
+    "description": "Gennis is a smart platform built for private education centers and academies. It streamlines operations such as student enrollment, payment tracking, attendance, and teacher workload management. The system provides a modern dashboard with insightful analytics and supports multi-branch administration for growing institutions.",
+    "mainImage": "/images/gennis/gennis_img.jpg",
+    "images": [
+      {
+        "src": "/images/gennis/shot-1.jpg",
+        "alt": "Dashboard overview"
+      },
+      {
+        "src": "/images/gennis/shot-2.jpg",
+        "alt": "Scheduling UI"
+      },
+      {
+        "src": "/images/gennis/shot-3.jpg",
+        "alt": "Payments & analytics"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Developed a modular platform for multi-branch education centers with dynamic scheduling and group tracking.",
+      "Optimized PostgreSQL queries and Flask APIs, achieving ~40% faster response times.",
+      "Integrated automated CI/CD deployment pipelines with Docker and NGINX for reliable production updates."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/gennis-1.0.git",
+      "live": "https://gennis.uz"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Flask",
+        "PostgreSQL"
+      ],
+      "frontend": [
+        "React.js",
+        "Tailwind CSS"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2021 - 2025"
+    }
+  },
+  {
+    "id": "turon",
+    "title": "\uD83C\uDFEB Turon — School Management Platform",
+    "description": "Turon is a robust and scalable school management system built to digitize academic workflows in schools. It automates student registration, grading, and teacher scheduling, while offering transparent communication between administrators, teachers, and parents through dedicated dashboards.",
+    "mainImage": "/images/turon/turon_img.jpg",
+    "images": [
+      {
+        "src": "/images/turon/shot-1.jpg",
+        "alt": "Dashboard overview"
+      },
+      {
+        "src": "/images/turon/shot-2.jpg",
+        "alt": "Scheduling UI"
+      },
+      {
+        "src": "/images/turon/shot-3.jpg",
+        "alt": "Payments & analytics"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Built comprehensive tools for attendance, grading, and payment management in schools.",
+      "Implemented role-based dashboards for directors, teachers, and parents to improve communication.",
+      "Deployed with Django + PostgreSQL, containerized using Docker, and served with NGINX behind CI/CD automation."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/gennis_platform.git",
+      "live": "https://tis.uz"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Celery"
+      ],
+      "frontend": [
+        "React.js",
+        "Tailwind CSS"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD",
+        "Redis"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2024 - 2025"
+    }
+  },
+  {
+    "id": "gennis_bot",
+    "title": "🤖 Gennis — Education Telegram Bot",
+    "description": "📚 Gennis bot is a multifunctional assistant for schools and education centers. It connects teachers, students, and parents directly through Telegram, providing real-time access to grades, payments, and attendance.\n\n👨‍🏫 O‘qituvchilar uchun:\n   • 💳 Oylik ma'lumotlarini ko‘rish\n   • 📅 Har bir oy bo‘yicha tafsilotlarni olish\n\n👨‍🎓 O‘quvchilar uchun:\n   • 💳 To‘lovlar ro‘yxatini kuzatish\n   • 🎯 Test natijalari bilan tanishish\n   • 📝 Davomat statistikasini ko‘rish\n\n👨‍👩‍👧‍👦 Ota-onalar uchun:\n   • 👩‍🎓 Farzandingizning test natijalari va davomatini ko‘rish\n   • 💳 To‘lov holatini nazorat qilish",
+    "mainImage": "/images/gennis/gennis_bot.jpg",
+    "images": [
+      {
+        "src": "/images/gennis/gennis_bot_student.jpg",
+        "alt": "Student interface"
+      },
+      {
+        "src": "/images/gennis/gennis_bot_teacher.jpg",
+        "alt": "Teacher interface"
+      },
+      {
+        "src": "/images/gennis/gennis_bot_parent.jpg",
+        "alt": "Parent interface"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Developed a Telegram bot connecting teachers, students, and parents in one ecosystem.",
+      "Integrated PostgreSQL database for real-time access to payments, attendance, and grades.",
+      "Built with Aiogram and deployed using Docker, NGINX, and CI/CD pipelines for high reliability."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/gennis_bot.git",
+      "live": "https://t.me/GennisServiceBot"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Aiogram",
+        "PostgreSQL",
+        "Celery"
+      ],
+      "frontend": [],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD",
+        "Redis"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2025"
+    }
+  },
+  {
+    "id": "ntt",
+    "title": "🎓 NTT — Nodavlat Ta'lim Tashkilotlari",
+    "description": "NTT (Nodavlat ta’lim tashkilotlari) is a digital platform designed for university applicants and private education institutions. It provides applicants with information about universities, available programs, and admission requirements, while allowing them to apply directly online. The system also includes an admin panel for managing student data, applications, and analytics.",
+    "mainImage": "/images/ntt/ntt_main.jpg",
+    "images": [
+      {
+        "src": "/images/ntt/dashboard.jpg",
+        "alt": "Applicant dashboard"
+      },
+      {
+        "src": "/images/ntt/organizations.jpg",
+        "alt": "Admin management panel"
+      },
+      {
+        "src": "/images/ntt/test_create.jpg",
+        "alt": "Test question interface"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Developed an end-to-end admission management platform for university applicants.",
+      "Built role-based interfaces for students and administrators with real-time data synchronization.",
+      "Integrated a secure document upload and verification system using Django and PostgreSQL.",
+      "Deployed and maintained scalable infrastructure using Docker, NGINX, and CI/CD pipelines."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/Student.git",
+      "live": "https://xususiytalim.uz/"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Django",
+        "PostgreSQL"
+      ],
+      "frontend": [
+        "React.js",
+        "Tailwind CSS"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2024 - 2025"
+    }
+  },
+  {
+    "id": "medicine",
+    "title": "🏥 Medicine — Clinic Management Platform (Not Published)",
+    "description": "Medicine is a digital platform designed to automate clinic and hospital operations. It simplifies patient registration, appointment scheduling, billing, and laboratory result management — helping medical institutions manage their daily processes efficiently and securely. The system supports multiple user roles, including administrators, doctors, and reception staff.",
+    "mainImage": "/images/medicine/medicine_schedule.png",
+    "images": [
+      {
+        "src": "/images/medicine/medicine_register.png",
+        "alt": "Clinic dashboard overview"
+      },
+      {
+        "src": "/images/medicine/medicine_schedule.png",
+        "alt": "Doctor scheduling and management"
+      },
+      {
+        "src": "/images/medicine/medicine_staff.png",
+        "alt": "Patient record and test results"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Built a complete clinic management system to handle patient registration, appointments, and billing.",
+      "Implemented role-based access for administrators, doctors, and lab technicians.",
+      "Developed modules for medical test management and automated lab result processing.",
+      "Containerized the application with Docker and deployed using NGINX and CI/CD pipelines."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/stark_industries.git",
+      "live": "Not published"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Django",
+        "PostgreSQL"
+      ],
+      "frontend": [
+        "React.js",
+        "Tailwind CSS"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2024 - 2025"
+    }
+  },
+  {
+    "id": "gennis_classroom",
+    "title": "🎓 Gennis Classroom — Online Learning Platform",
+    "description": "Gennis Classroom is an interactive online learning platform developed by the Gennis Education Center. It provides students with structured lessons, quizzes, and progress tracking across various subjects, including English and IT. The platform enables remote learning through personalized exercises, multimedia content, and real-time performance analytics.",
+    "mainImage": "/images/classroom/exercise_do.jpg",
+    "images": [
+      {
+        "src": "/images/classroom/exercise_create.jpg",
+        "alt": "Student dashboard overview"
+      },
+      {
+        "src": "/images/classroom/exercise_do.jpg",
+        "alt": "Interactive lesson interface"
+      },
+      {
+        "src": "/images/classroom/progress.jpg",
+        "alt": "Student progress and reports"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Developed an e-learning platform supporting video lessons, exercises, and quizzes for multiple subjects.",
+      "Implemented student progress tracking, scoring, and teacher feedback systems.",
+      "Built RESTful APIs in Flask and optimized database queries for better performance.",
+      "Deployed with Docker and NGINX using automated CI/CD pipelines for scalable updates."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/classroom.git",
+      "live": "https://classroom.gennis.uz/"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Flask",
+        "PostgreSQL"
+      ],
+      "frontend": [
+        "React.js",
+        "Tailwind CSS"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2024 - 2025"
+    }
+  },
+  {
+    "id": "sirius_telecom",
+    "title": "Sirius Telecom — ISP Backend & Mobile API",
+    "description": "Backend platform and public APIs for an internet service provider (ISP). The system powers the mobile app and admin tools: user onboarding, plan browsing/activation, payments, usage tracking, and support tickets. Built for reliability, security, and low-latency responses under peak load.",
+    "mainImage": "/images/sirius/cover.png",
+    "images": [
+      {
+        "src": "/images/sirius/app-plans.png",
+        "alt": "Mobile app — internet plans"
+      },
+      {
+        "src": "/images/sirius/app-payments.png",
+        "alt": "Mobile app — payment & invoices"
+      },
+      {
+        "src": "/images/sirius/admin-dashboard.png",
+        "alt": "Admin dashboard — users & orders"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Designed and implemented REST APIs for mobile app: auth (JWT/OTP), plans, orders, invoices, usage, and support tickets.",
+      "Integrated payment gateways (card & click-to-pay) with webhook verification and idempotent order flows.",
+      "Added caching and rate limiting to cut P95 API latency and protect against bursts.",
+      "Built admin endpoints for plan management, promo codes, user KYC, and operator workflows.",
+      "Set up observability (structured logs, metrics, alerts) and CI/CD pipelines for safe zero-downtime releases."
+    ],
+    "links": {
+      "github": "https://github.com/Jaloliddin-Fozilov/siriustelecom_backend.git",
+      "live": "https://siriustelecom.uz/"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "frontend": [
+        "—"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "CI/CD",
+        "Celery/Workers"
+      ]
+    },
+    "meta": {
+      "role": "Backend / API Engineer",
+      "year": "2025"
+    }
+  },
+  {
+    "id": "cutzilla_bot",
+    "title": "CutZilla — Barber Booking Telegram Bot",
+    "description": "A full-featured multi-language (Uzbek/Russian) Telegram bot for managing barber appointments. It connects clients and barbers through an automated scheduling system with real-time availability, booking, and notifications. Built for speed, reliability, and a seamless chat-based experience.",
+    "mainImage": "/images/cutzilla/admin_side.jpg",
+    "images": [
+      {
+        "src": "/images/cutzilla/client_side.jpg",
+        "alt": "Client booking — choose service and time"
+      },
+      {
+        "src": "/images/cutzilla/barber_side.jpg",
+        "alt": "Barber panel — manage requests and schedule"
+      },
+      {
+        "src": "/images/cutzilla/admin_side.jpg",
+        "alt": "Admin dashboard — analytics and control"
+      }
+    ],
+    "tags": [
+      "Python"
+    ],
+    "bullets": [
+      "Developed complete Telegram bot using Aiogram v3 with async SQLAlchemy ORM and PostgreSQL backend.",
+      "Implemented dynamic booking flow: service selection, barber availability, real-time slots, and automatic confirmations.",
+      "Added multi-language UX (Uzbek/Russian) with localized inline keyboards and adaptive message texts.",
+      "Integrated Celery tasks for reminders and upcoming appointment notifications.",
+      "Built admin and barber panels to manage clients, requests, services, and schedules efficiently."
+    ],
+    "links": {
+      "github": "https://github.com/BegzodJumaniyozov/cutzilla_bot",
+      "live": "https://t.me/cutzilla_bot"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "Aiogram",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Django",
+        "Celery"
+      ],
+      "frontend": [
+        "Telegram Bot UI"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX",
+        "Redis",
+        "CI/CD"
+      ]
+    },
+    "meta": {
+      "role": "Backend / Bot Developer",
+      "year": "2025"
+    }
+  }
+]

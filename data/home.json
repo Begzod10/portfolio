@@ -1,0 +1,66 @@
+{
+  "promo": {
+    "title": "Hi 👋 I'm Begzod Jumaniyozov",
+    "desc": "Backend Developer │ API & Database Architect │ Cloud & DevOps Specialist │ Scalable Systems Engineer"
+  },
+  "about": {
+    "desc": "I’m Begzod Jumaniyozov, a backend developer and system architect specializing in APIs, databases, and cloud infrastructure. With over 5 years of experience, I design and build secure, scalable, and efficient systems that help businesses automate processes and deliver real-world impact.\n\nMy work spans across large-scale education platforms, service ecosystems, and automation systems — including projects like Gennis Platform, Gennis Classroom, TisEdu.uz, MMTB, and CutZilla. I focus on clean architecture, performance optimization, and seamless DevOps workflows across distributed services.\n\nI’m passionate about solving complex engineering challenges, crafting modular backend systems, and creating technology that grows with users."
+  },
+  "stack": {
+    "languages": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "PHP",
+      "Dart"
+    ],
+    "frameworks": [
+      "Django",
+      "Flask",
+      "FastAPI",
+      "React",
+      "Flutter"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "SQLite",
+      "Redis"
+    ],
+    "tools": [
+      "Alembic",
+      "Celery",
+      "Docker",
+      "Git",
+      "Gunicorn",
+      "Nginx"
+    ],
+    "frontend": [
+      "HTML",
+      "CSS",
+      "Tailwind",
+      "Figma",
+      "Photoshop"
+    ],
+    "cloud": [
+      "Ubuntu Server",
+      "Systemd",
+      "Cloudflare DNS",
+      "SSL/TLS",
+      "CI/CD"
+    ]
+  },
+  "philosophy": {
+    "desc": "I believe great systems are born from clarity, simplicity, and long-term architecture. My mission is to build reliable and maintainable software ecosystems that empower users and developers alike. Beyond code, I’m passionate about design thinking, automation, and mentoring future engineers."
+  },
+  "contact": {
+    "title": "Let’s build something together.",
+    "desc": "I’m always open to discussing new projects, collaborations, or backend opportunities in API design, scalable systems, and cloud automation.",
+    "resume": "/images/Begzod_Jumaniyozov_Resume.pdf",
+    "links": {
+      "github": "https://github.com/Begzod10/",
+      "telegram": "https://t.me/begzod_jumaniyozov",
+      "instagram": "https://www.instagram.com/begzod_jumaniyozov_/"
+    }
+  }
+}
+

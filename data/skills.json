@@ -1,0 +1,99 @@
+{
+  "Languages": [
+    {
+      "name": "Python",
+      "icon": "/images/skills/python.png"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "/images/skills/javascript.png"
+    },
+    {
+      "name": "HTML",
+      "icon": "/images/skills/html.png"
+    },
+    {
+      "name": "CSS",
+      "icon": "/images/skills/css.png"
+    }
+  ],
+  "Databases": [
+    {
+      "name": "PostgreSQL",
+      "icon": "/images/skills/postgresql.png"
+    },
+    {
+      "name": "SQLite",
+      "icon": "/images/skills/sqlite.png"
+    },
+    {
+      "name": "Redis",
+      "icon": "/images/skills/redis.png"
+    }
+  ],
+  "Cloud & DevOps": [
+    {
+      "name": "Ubuntu (Linux)",
+      "icon": "/images/skills/ubuntu.png"
+    },
+    {
+      "name": "Nginx",
+      "icon": "/images/skills/nginx.png"
+    },
+    {
+      "name": "Gunicorn",
+      "icon": "/images/skills/gunicorn.png"
+    },
+    {
+      "name": "Docker",
+      "icon": "/images/skills/docker.png"
+    },
+    {
+      "name": "Docker Compose",
+      "icon": "/images/skills/docker-compose.png"
+    },
+    {
+      "name": "Git",
+      "icon": "/images/skills/git.png"
+    },
+    {
+      "name": "systemd",
+      "icon": "/images/skills/systemd.png"
+    },
+    {
+      "name": "Celery",
+      "icon": "/images/skills/celery.png"
+    },
+    {
+      "name": "Cloudflare",
+      "icon": "/images/skills/cloudflare.png"
+    },
+    {
+      "name": "Let’s Encrypt / SSL",
+      "icon": "/images/skills/lets-encrypt.png"
+    }
+  ],
+  "Other": [
+    {
+      "name": "Django",
+      "icon": "/images/skills/django.png"
+    },
+    {
+      "name": "Flask",
+      "icon": "/images/skills/flask.png"
+    },
+    {
+      "name": "SQLAlchemy",
+      "icon": "/images/skills/python.png"
+    },
+    {
+      "name": "REST APIs (JWT/OTP)",
+      "icon": "/images/skills/rest.png"
+    },
+    {
+      "name": "Aiogram (Telegram Bots)",
+      "icon": "/images/skills/telegram.png"
+    }
+  ]
+}
+

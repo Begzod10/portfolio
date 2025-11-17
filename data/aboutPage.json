@@ -1,0 +1,34 @@
+{
+  "promo": {
+    "title": "I’m Begzod Jumaniyozov — a backend developer with over 5 years of experience in architecting APIs, optimizing databases, and deploying scalable cloud systems. My focus is on building secure, efficient, and reliable platforms for education, healthcare, and business automation."
+  },
+  "experiences": [
+    {
+      "place": "Turon International School (2019 – Present)",
+      "role": "IT Manager & Backend Developer",
+      "bullets": [
+        "Developed and maintained complete education management systems for registration, attendance, payments, and reporting.",
+        "Automated workflows across departments — integrating student, teacher, and finance modules into a single platform.",
+        "Implemented server infrastructure, database optimization, and regular backups for high reliability and security."
+      ]
+    },
+    {
+      "place": "Gennis Education Platform (2021 – Present)",
+      "role": "Lead Backend Engineer",
+      "bullets": [
+        "Designed scalable APIs using Django and Flask for multi-branch educational centers.",
+        "Integrated Celery, Redis, and PostgreSQL to handle asynchronous tasks and data analytics pipelines.",
+        "Built modular systems for student performance tracking, group scheduling, and teacher salary calculation."
+      ]
+    },
+    {
+      "place": "CutZilla (2023 – Present)",
+      "role": "Backend & Bot Developer",
+      "bullets": [
+        "Developed an intelligent Telegram bot for barbers and clients using Aiogram with multilingual support.",
+        "Implemented scheduling, booking, and rating systems with real-time notifications and Google Calendar sync.",
+        "Integrated SQLite and Redis storage with an admin panel for managing multiple stylists and client data."
+      ]
+    }
+  ]
+}
