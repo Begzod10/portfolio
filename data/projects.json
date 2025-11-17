@@ -6,15 +6,15 @@
     "mainImage": "/images/gennis/gennis_img.jpg",
     "images": [
       {
-        "src": "/images/gennis/shot-1.jpg",
+        "src": "/images/gennis/shot-11.jpg",
         "alt": "Dashboard overview"
       },
       {
-        "src": "/images/gennis/shot-2.jpg",
+        "src": "/images/gennis/shot-22.jpg",
         "alt": "Scheduling UI"
       },
       {
-        "src": "/images/gennis/shot-3.jpg",
+        "src": "/images/gennis/shot-33.jpg",
         "alt": "Payments & analytics"
       }
     ],
@@ -319,11 +319,11 @@
     "id": "sirius_telecom",
     "title": "Sirius Telecom — ISP Backend & Mobile API",
     "description": "Backend platform and public APIs for an internet service provider (ISP). The system powers the mobile app and admin tools: user onboarding, plan browsing/activation, payments, usage tracking, and support tickets. Built for reliability, security, and low-latency responses under peak load.",
-    "mainImage": "/images/sirius/cover.png",
+    "mainImage": "/images/sirius/home.png",
     "images": [
       {
-        "src": "/images/sirius/app-plans.png",
-        "alt": "Mobile app — internet plans"
+        "src": "/images/sirius/sirius-1.jpg",
+        "alt": "Admin dashboard overview"
       },
       {
         "src": "/images/sirius/app-payments.png",
