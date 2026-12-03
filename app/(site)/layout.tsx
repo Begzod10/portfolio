@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import Header from "@/components/Header";
 import VantaBackground from "@/components/VantaBackground";
 
-const openSans = Open_Sans({
-   subsets: ["latin"], // choose subsets
-   weight: ["400", "500", "600", "700", "800"], // optional: pick weights
-   variable: "--font-open", // optional: CSS variable
+// Self-hosted (not next/font/google): Vercel's build environment was
+// failing to fetch Open Sans from Google Fonts ("Cannot read properties
+// of null" in next/font's google loader), even though the same build
+// succeeded elsewhere. Shipping the font file removes that network
+// dependency at build time entirely.
+const openSans = localFont({
+   src: "../fonts/OpenSans-Variable.woff2",
+   weight: "400 800",
+   variable: "--font-open",
 });
 
 export const metadata: Metadata = {
@@ -16,7 +21,7 @@ export const metadata: Metadata = {
       template: "%s | Begzod Jumaniyozov",
    },
    description:
-      "Portfolio of Begzod Jumaniyozov, Senior Backend Developer specializing in APIs, databases, and cloud infrastructure. Explore projects, resume, and contact information.",
+      "Portfolio of Begzod Jumaniyozov, Middle Backend Developer specializing in APIs, databases, and cloud infrastructure. Explore projects, resume, and contact information.",
    keywords: [
       "Backend Developer",
       "Full-stack",
@@ -34,7 +39,7 @@ export const metadata: Metadata = {
       url: "https://yourdomain.com",
       title: "Begzod Jumaniyozov — Backend Developer",
       description:
-         "Senior Backend Developer specializing in APIs, databases, scalable systems, and cloud solutions.",
+         "Middle Backend Developer specializing in APIs, databases, scalable systems, and cloud solutions.",
       siteName: "Begzod Jumaniyozov Portfolio",
       images: [
          {
@@ -49,7 +54,7 @@ export const metadata: Metadata = {
       card: "summary_large_image",
       title: "Begzod Jumaniyozov — Backend Developer",
       description:
-         "Portfolio of Begzod Jumaniyozov, Senior Backend Developer specializing in APIs and cloud systems.",
+         "Portfolio of Begzod Jumaniyozov, Middle Backend Developer specializing in APIs and cloud systems.",
       images: ["https://yourdomain.com/og-image.png"],
       creator: "@yourhandle",
    },
