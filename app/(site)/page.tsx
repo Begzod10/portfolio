@@ -84,7 +84,6 @@ export default async function Home() {
             "
             >
                {home?.promo.desc}
-               {/* Senior Backend Developer │ API & Database Architect │ Cloud & DevOps Specialist │ Scalable Systems Engineer */}
             </p>
 
             <div

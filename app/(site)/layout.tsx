@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       template: "%s | Begzod Jumaniyozov",
    },
    description:
-      "Portfolio of Begzod Jumaniyozov, Senior Backend Developer specializing in APIs, databases, and cloud infrastructure. Explore projects, resume, and contact information.",
+      "Portfolio of Begzod Jumaniyozov, Middle Backend Developer specializing in APIs, databases, and cloud infrastructure. Explore projects, resume, and contact information.",
    keywords: [
       "Backend Developer",
       "Full-stack",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       url: "https://yourdomain.com",
       title: "Begzod Jumaniyozov — Backend Developer",
       description:
-         "Senior Backend Developer specializing in APIs, databases, scalable systems, and cloud solutions.",
+         "Middle Backend Developer specializing in APIs, databases, scalable systems, and cloud solutions.",
       siteName: "Begzod Jumaniyozov Portfolio",
       images: [
          {
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
       card: "summary_large_image",
       title: "Begzod Jumaniyozov — Backend Developer",
       description:
-         "Portfolio of Begzod Jumaniyozov, Senior Backend Developer specializing in APIs and cloud systems.",
+         "Portfolio of Begzod Jumaniyozov, Middle Backend Developer specializing in APIs and cloud systems.",
       images: ["https://yourdomain.com/og-image.png"],
       creator: "@yourhandle",
    },
