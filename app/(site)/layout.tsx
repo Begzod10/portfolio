@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import Header from "@/components/Header";
 import VantaBackground from "@/components/VantaBackground";
 
-const openSans = Open_Sans({
-   subsets: ["latin"], // choose subsets
-   weight: ["400", "500", "600", "700", "800"], // optional: pick weights
-   variable: "--font-open", // optional: CSS variable
+// Self-hosted (not next/font/google): Vercel's build environment was
+// failing to fetch Open Sans from Google Fonts ("Cannot read properties
+// of null" in next/font's google loader), even though the same build
+// succeeded elsewhere. Shipping the font file removes that network
+// dependency at build time entirely.
+const openSans = localFont({
+   src: "../fonts/OpenSans-Variable.woff2",
+   weight: "400 800",
+   variable: "--font-open",
 });
 
 export const metadata: Metadata = {
