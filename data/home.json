@@ -4,7 +4,7 @@
     "desc": "Backend Developer │ API & Database Architect │ Cloud & DevOps Specialist │ Scalable Systems Engineer"
   },
   "about": {
-    "desc": "I’m Begzod Jumaniyozov, a backend developer and system architect specializing in APIs, databases, and cloud infrastructure. With over 5 years of experience, I design and build secure, scalable, and efficient systems that help businesses automate processes and deliver real-world impact.\n\nMy work spans across large-scale education platforms, service ecosystems, and automation systems — including projects like Gennis Platform, Gennis Classroom, TisEdu.uz, MMTB, and CutZilla. I focus on clean architecture, performance optimization, and seamless DevOps workflows across distributed services.\n\nI’m passionate about solving complex engineering challenges, crafting modular backend systems, and creating technology that grows with users."
+    "desc": "I’m Begzod Jumaniyozov, a backend developer and system architect specializing in APIs, databases, and cloud infrastructure. With over 5 years of experience, I design and build secure, scalable, and efficient systems that help businesses automate processes and deliver real-world impact.\n\nMy work spans across large-scale education platforms, service ecosystems, and automation systems — including projects like Andoza AI (web + Flutter mobile), Management V2, the FastAPI + React rewrites of Gennis and Turon, Gennis Classroom, TisEdu.uz, MMTB, and CutZilla. I focus on clean architecture, performance optimization, and seamless DevOps workflows across distributed services.\n\nI’m passionate about solving complex engineering challenges, crafting modular backend systems, and creating technology that grows with users."
   },
   "stack": {
     "languages": [
@@ -15,9 +15,10 @@
       "Dart"
     ],
     "frameworks": [
+      "FastAPI",
       "Django",
       "Flask",
-      "FastAPI",
+      "SQLAlchemy",
       "React",
       "Flutter"
     ],
@@ -30,14 +31,19 @@
       "Alembic",
       "Celery",
       "Docker",
+      "Docker Compose",
       "Git",
       "Gunicorn",
-      "Nginx"
+      "Nginx",
+      "pnpm",
+      "Turborepo"
     ],
     "frontend": [
       "HTML",
       "CSS",
       "Tailwind",
+      "Vite",
+      "TanStack Query",
       "Figma",
       "Photoshop"
     ],
@@ -63,4 +69,3 @@
     }
   }
 }
-

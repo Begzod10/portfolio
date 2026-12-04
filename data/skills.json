@@ -15,6 +15,38 @@
     {
       "name": "CSS",
       "icon": "/images/skills/css.png"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "/images/skills/javascript.png"
+    },
+    {
+      "name": "Dart"
+    }
+  ],
+  "Frameworks": [
+    {
+      "name": "FastAPI",
+      "icon": "/images/skills/python.png"
+    },
+    {
+      "name": "Django",
+      "icon": "/images/skills/django.png"
+    },
+    {
+      "name": "Flask",
+      "icon": "/images/skills/flask.png"
+    },
+    {
+      "name": "SQLAlchemy / Alembic",
+      "icon": "/images/skills/sql.png"
+    },
+    {
+      "name": "React / TypeScript",
+      "icon": "/images/skills/javascript.png"
+    },
+    {
+      "name": "Flutter"
     }
   ],
   "Databases": [
@@ -75,18 +107,6 @@
   ],
   "Other": [
     {
-      "name": "Django",
-      "icon": "/images/skills/django.png"
-    },
-    {
-      "name": "Flask",
-      "icon": "/images/skills/flask.png"
-    },
-    {
-      "name": "SQLAlchemy",
-      "icon": "/images/skills/python.png"
-    },
-    {
       "name": "REST APIs (JWT/OTP)",
       "icon": "/images/skills/rest.png"
     },
@@ -96,4 +116,3 @@
     }
   ]
 }
-

@@ -113,6 +113,60 @@ const About = async () => {
                </Container>
             </div>
          </section>
+         {!!about?.certificates?.length && (
+            <section className={"pb-20"}>
+               <h3 className={"section-header"}>Certificates</h3>
+               <div className={"mt-20"}>
+                  <Container>
+                     {about.certificates.map((item, index) => (
+                        <div
+                           key={index}
+                           className={
+                              "sm-max:col-span-12 col-span-6 border border-(--color-border) p-8 rounded-xl flex flex-col gap-3"
+                           }
+                        >
+                           <h1 className={"text-xl font-bold text-white"}>{item.title}</h1>
+                           <h3 className={"text-lg text-white"}>
+                              {item.issuer} · {item.date}
+                           </h3>
+                           <div className={"flex gap-5 text-(--color-link) underline"}>
+                              {item.file && (
+                                 <a href={item.file} target={"_blank"} rel={"noopener noreferrer"}>
+                                    Certificate (PDF)
+                                 </a>
+                              )}
+                              {item.verifyUrl && (
+                                 <a href={item.verifyUrl} target={"_blank"} rel={"noopener noreferrer"}>
+                                    Verify
+                                 </a>
+                              )}
+                           </div>
+                        </div>
+                     ))}
+                  </Container>
+               </div>
+            </section>
+         )}
+         {!!about?.languages?.length && (
+            <section className={"pb-20"}>
+               <h3 className={"section-header"}>Languages</h3>
+               <div className={"mt-20"}>
+                  <Container>
+                     {about.languages.map((item, index) => (
+                        <div
+                           key={index}
+                           className={
+                              "sm-max:col-span-12 col-span-6 border border-(--color-border) p-8 rounded-xl flex flex-col gap-3"
+                           }
+                        >
+                           <h1 className={"text-xl font-bold text-white"}>{item.name}</h1>
+                           <p className={"text-white text-sm"}>{item.level}</p>
+                        </div>
+                     ))}
+                  </Container>
+               </div>
+            </section>
+         )}
       </div>
    );
 };

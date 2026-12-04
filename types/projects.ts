@@ -29,7 +29,7 @@ export interface ProjectTech {
 
 export interface ProjectMeta {
    role?: string;
-   year?: number;
+   year?: number | string;
    client?: string;
    location?: string;
 }
@@ -38,7 +38,8 @@ export interface Project {
    id: string;
    title: string;
    description: string;
-   mainImage: string;
+   /** Optional: cards show a text placeholder when missing */
+   mainImage?: string;
    images: ProjectImage[];
    tags?: ProjectTag[];
    bullets?: string[];

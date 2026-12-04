@@ -8,7 +8,22 @@ export interface Experience {
    bullets: string[];
 }
 
+export interface Language {
+   name: string;
+   level: string;
+}
+
+export interface Certificate {
+   title: string;
+   issuer: string;
+   date: string;
+   verifyUrl?: string;
+   file?: string;
+}
+
 export interface PortfolioData {
    promo: Promo;
    experiences: Experience[];
+   languages?: Language[];
+   certificates?: Certificate[];
 }
