@@ -1,7 +1,199 @@
 [
   {
+    "id": "andoza_ai",
+    "title": "🏠 Andoza AI — Home Renovation & Room Design Platform",
+    "description": "Andoza AI is a home renovation and room design platform for Uzbekistan. Users measure a room in a short wizard, design it in a browser-based 3D studio, get a deterministic cost estimate (smeta) with live USD/UZS conversion and PDF export, browse an admin-managed catalog of shops, furniture and wallpaper, and find craftsmen.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript"
+    ],
+    "bullets": [
+      "Built the FastAPI backend with async SQLAlchemy, Alembic migrations and Celery/Redis background jobs on PostgreSQL.",
+      "Implemented the smeta (room-cost) engine with live USD/UZS conversion, PDF export and an AI-assisted Q&A drawer over the estimate.",
+      "Built a React 18 + Vite PWA with a React Three Fiber 3D studio for walls, floors, ceilings, wallpaper, furniture and lighting.",
+      "Added phone OTP + password authentication, a shop/furniture catalog surfaced inside the studio, and a craftsmen directory with lead generation.",
+      "Deployed with Docker Compose behind NGINX."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod0766/andoza_ai",
+      "live": "https://andozaai.uz"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy (async)",
+        "Alembic",
+        "Celery",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "frontend": [
+        "React 18",
+        "TypeScript",
+        "Vite (PWA)",
+        "Three.js / React Three Fiber",
+        "Zustand",
+        "TanStack Query"
+      ],
+      "infra": [
+        "Docker Compose",
+        "NGINX"
+      ]
+    },
+    "meta": {
+      "role": "Full-stack (backend lead)",
+      "year": "2026 - Present"
+    }
+  },
+  {
+    "id": "andoza_ai_mobile",
+    "title": "📱 Andoza AI Mobile — Flutter App",
+    "description": "Android and iOS app for the Andoza AI platform. Users measure rooms with a measuring wizard, a sketch tool or the iPhone LiDAR scanner, design in the 3D studio (embedded web studio), get estimates, order from shops and find craftsmen. A separate business section serves shop and craftsman owners.",
+    "images": [],
+    "tags": [
+      "Flutter",
+      "Dart"
+    ],
+    "bullets": [
+      "Built a Flutter app (Riverpod, go_router, Dio, freezed) on top of the Andoza AI FastAPI backend.",
+      "Room measurement via a wizard, a sketch tool and an iPhone LiDAR scan flow; the 3D studio runs inside a WebView.",
+      "Google and Apple sign-in, Firebase Analytics/Crashlytics/Messaging push notifications, PDF estimate export.",
+      "Localized into Uzbek, Russian and English; shipped to Google Play and TestFlight."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod0766/andoza_ai_mobile",
+      "live": "https://andozaai.uz"
+    },
+    "tech": {
+      "frontend": [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "go_router",
+        "Dio",
+        "freezed"
+      ],
+      "backend": [
+        "FastAPI (Andoza AI API)"
+      ],
+      "other": [
+        "Firebase (Analytics, Crashlytics, Messaging)",
+        "Google / Apple Sign-In",
+        "WebView 3D studio"
+      ]
+    },
+    "meta": {
+      "role": "Mobile developer",
+      "year": "2026 - Present"
+    }
+  },
+  {
+    "id": "management_v2",
+    "title": "🏢 Management V2 — Education Holding Management Platform",
+    "description": "FastAPI + React platform at the head of the Gennis/Turon education-holding stack. It owns the shared management database, syncs data with Gennis V2 and Turon V2, and runs holding-level features: mission/task tracking, accounting (overheads, salaries, debts), branch and staff management, an AI voice assistant, a Telegram bot, a parent portal and the mobile API.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript"
+    ],
+    "bullets": [
+      "Designed a FastAPI + SQLAlchemy backend with two Alembic migration chains and read models over the legacy Gennis/Turon databases.",
+      "Built accounting, missions/task tracking, branch/staff management and reporting modules with JWT auth.",
+      "Integrated an AI voice assistant over WebSockets (OpenAI Realtime / Gemini Live), a Telegram bot and a parent portal; Celery + Redis for background jobs.",
+      "React + Vite + TypeScript SPA with shadcn/ui and Tailwind; deployed with Docker Compose behind NGINX."
+    ],
+    "links": {
+      "live": "https://management.gennis.uz"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "Alembic",
+        "Celery",
+        "Redis",
+        "PostgreSQL",
+        "WebSockets"
+      ],
+      "frontend": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ],
+      "infra": [
+        "Docker Compose",
+        "NGINX"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2026 - Present"
+    }
+  },
+  {
+    "id": "gennis_turon_v2",
+    "title": "🔁 Gennis V2 & Turon V2 — FastAPI + React Rewrite",
+    "description": "Ground-up rewrite of the Gennis (Flask) and Turon (Django) management systems as twin pnpm + Turborepo monorepos: an async FastAPI backend, a React 19 SPA and a shared types package in each. They cover students, teachers, groups, attendance, lesson plans, observations, timetables, finance/payments, salaries and CRM.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript"
+    ],
+    "bullets": [
+      "Twin monorepos (pnpm + Turborepo) with apps/backend, apps/frontend and a shared @gennis/shared / @turon/shared package.",
+      "Async FastAPI + SQLAlchemy 2.0 + Pydantic v2 backends with JWT auth and Celery + Redis background jobs on PostgreSQL.",
+      "React 19 + TypeScript SPAs (Feature-Sliced Design) with TanStack Router/Query, Zustand and Tailwind CSS 4; Turon's API client is generated from the OpenAPI schema with Orval.",
+      "AI-assisted lesson plan and observation scoring via the OpenAI API (Gennis V2).",
+      "Deployed with Docker Compose behind NGINX."
+    ],
+    "links": {
+      "gennis": "https://v2.gennis.uz",
+      "turon": "https://admin.tisedu.uz"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy 2.0 (async)",
+        "Pydantic v2",
+        "Celery",
+        "Redis",
+        "PostgreSQL"
+      ],
+      "frontend": [
+        "React 19",
+        "TypeScript",
+        "TanStack Router / Query",
+        "Zustand",
+        "Tailwind CSS 4",
+        "Orval"
+      ],
+      "infra": [
+        "pnpm",
+        "Turborepo",
+        "Docker Compose",
+        "NGINX"
+      ]
+    },
+    "meta": {
+      "role": "Backend/Full-stack",
+      "year": "2026 - Present"
+    }
+  },
+  {
     "id": "gennis",
-    "title": "\uD83C\uDF93 Gennis — Education Center Management System",
+    "title": "🎓 Gennis — Education Center Management System",
     "description": "Gennis is a smart platform built for private education centers and academies. It streamlines operations such as student enrollment, payment tracking, attendance, and teacher workload management. The system provides a modern dashboard with insightful analytics and supports multi-branch administration for growing institutions.",
     "mainImage": "/images/gennis/gennis_img.jpg",
     "images": [
@@ -53,7 +245,7 @@
   },
   {
     "id": "turon",
-    "title": "\uD83C\uDFEB Turon — School Management Platform",
+    "title": "🏫 Turon — School Management Platform",
     "description": "Turon is a robust and scalable school management system built to digitize academic workflows in schools. It automates student registration, grading, and teacher scheduling, while offering transparent communication between administrators, teachers, and parents through dedicated dashboards.",
     "mainImage": "/images/turon/turon_img.jpg",
     "images": [
@@ -324,14 +516,6 @@
       {
         "src": "/images/sirius/sirius-1.jpg",
         "alt": "Admin dashboard overview"
-      },
-      {
-        "src": "/images/sirius/app-payments.png",
-        "alt": "Mobile app — payment & invoices"
-      },
-      {
-        "src": "/images/sirius/admin-dashboard.png",
-        "alt": "Admin dashboard — users & orders"
       }
     ],
     "tags": [
@@ -345,7 +529,6 @@
       "Set up observability (structured logs, metrics, alerts) and CI/CD pipelines for safe zero-downtime releases."
     ],
     "links": {
-      "github": "https://github.com/Jaloliddin-Fozilov/siriustelecom_backend.git",
       "live": "https://siriustelecom.uz/"
     },
     "tech": {
@@ -400,7 +583,7 @@
       "Built admin and barber panels to manage clients, requests, services, and schedules efficiently."
     ],
     "links": {
-      "github": "https://github.com/BegzodJumaniyozov/cutzilla_bot",
+      "github": "https://github.com/Begzod10/cutzilla_bot",
       "live": "https://t.me/cutzilla_bot"
     },
     "tech": {

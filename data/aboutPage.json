@@ -30,5 +30,24 @@
         "Integrated SQLite and Redis storage with an admin panel for managing multiple stylists and client data."
       ]
     }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Listening 70%, Speaking 40%"
+    },
+    {
+      "name": "Russian",
+      "level": "Listening 90%, Speaking 60%"
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Crash Course on Python",
+      "issuer": "Google · Coursera",
+      "date": "14.09.2020",
+      "verifyUrl": "https://coursera.org/verify/VRNNFGXLZTVE",
+      "file": "/certificates/google-crash-course-on-python.pdf"
+    }
   ]
 }

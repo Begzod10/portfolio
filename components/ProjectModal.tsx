@@ -10,6 +10,7 @@ export const ProjectModal = ({ project }: { project: Project }) => {
       <Modal>
          <div className={"w-[90vw] min-h-[80vh] flex flex-col gap-10 p-4"}>
             <h1 className={"text-xl font-bold text-white"}>{title}</h1>
+            {images.length > 0 && (
             <HorizontalScroll
                className={`
                [scroll-behavior:auto]
@@ -31,6 +32,7 @@ export const ProjectModal = ({ project }: { project: Project }) => {
                   );
                })}
             </HorizontalScroll>
+            )}
 
             <p className={"text-white text-[20px]"}>{description}</p>
 
