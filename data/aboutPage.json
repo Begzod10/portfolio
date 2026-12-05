@@ -4,6 +4,15 @@
   },
   "experiences": [
     {
+      "place": "Turon V2 & Gennis V2 (2026 – Present)",
+      "role": "Project Manager / Tech Lead",
+      "bullets": [
+        "Lead the FastAPI + React rewrite of the Turon and Gennis management systems: split and assign tasks across the team.",
+        "Review the team's code and keep the twin pnpm + Turborepo monorepos consistent.",
+        "Contribute code myself on backend and frontend (~260 of 1282 commits in Turon V2, ~337 of 1000 in Gennis V2)."
+      ]
+    },
+    {
       "place": "Turon International School (2019 – Present)",
       "role": "IT Manager & Backend Developer",
       "bullets": [
