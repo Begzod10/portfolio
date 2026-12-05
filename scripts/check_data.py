@@ -18,7 +18,15 @@ RESUME_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume.pdf"
 
 GITHUB = "https://github.com/Begzod10/"
 REQUIRED_PROJECT_KEYS = {"id", "title", "description", "images", "tags", "bullets", "links", "tech", "meta"}
-NEW_PROJECT_IDS = {"andoza_ai", "andoza_ai_mobile", "management_v2", "gennis_turon_v2"}
+NEW_PROJECT_IDS = {
+    "andoza_ai", "andoza_ai_mobile", "management_v2", "gennis_turon_v2",
+    "programming_platform", "life_tracker", "interview_prep", "mahalla_platform", "yoshlar_agentligi",
+}
+PM_ROLE = "Project Manager / Tech Lead"
+REQUIRED_SKILLS = {
+    "WebSocket", "PostGIS", "GitHub Actions CI/CD", "pytest", "Turborepo monorepo",
+    "Sentry / structlog", "AI-assisted development (Claude Code)",
+}
 FORBIDDEN = re.compile(r"\bSenior\b", re.IGNORECASE)
 
 errors = []
@@ -65,14 +73,24 @@ for p in projects:
 for missing_id in sorted(NEW_PROJECT_IDS - set(ids)):
     fail(f"projects.json: new project '{missing_id}' missing")
 
-# 4. skills icons exist
+by_id = {p.get("id"): p for p in projects}
+if by_id.get("gennis_turon_v2", {}).get("meta", {}).get("role") != PM_ROLE:
+    fail(f"projects.json[gennis_turon_v2]: role should be {PM_ROLE!r}")
+
+# 4. skills icons exist, required skills present
 for group, items in data.get("skills", {}).items():
     for item in items:
         if item.get("icon") and not public_file_exists(item["icon"]):
             fail(f"skills.json[{group}/{item['name']}]: icon not found {item['icon']}")
 
-# 5. about page: certificates + languages
+skill_names = {i["name"] for items in data.get("skills", {}).values() for i in items}
+for missing_skill in sorted(REQUIRED_SKILLS - skill_names):
+    fail(f"skills.json: missing skill {missing_skill!r}")
+
+# 5. about page: PM experience, certificates + languages
 about = data.get("aboutPage", {})
+if not any(PM_ROLE in e.get("role", "") for e in about.get("experiences", [])):
+    fail(f"aboutPage.json: no experience with role {PM_ROLE!r}")
 if not about.get("certificates"):
     fail("aboutPage.json: no certificates")
 for c in about.get("certificates", []):
@@ -98,6 +116,8 @@ else:
     html = RESUME_HTML.read_text(encoding="utf-8")
     if "Middle Backend Developer" not in html:
         fail("resume.html: 'Middle Backend Developer' title missing")
+    if PM_ROLE not in html:
+        fail(f"resume.html: {PM_ROLE!r} missing")
     if GITHUB not in html:
         fail("resume.html: GitHub link missing")
 try:
@@ -114,7 +134,9 @@ else:
         fail("resume PDF: 'Middle Backend Developer' missing")
     if len(reader.pages) > 2:
         fail(f"resume PDF: {len(reader.pages)} pages, max 2")
-    for word in ["Andoza AI", "Management V2", "Crash Course on Python"]:
+    for word in ["Andoza AI", "Management V2", "Crash Course on Python", PM_ROLE, "Programming Platform",
+                 "Life Tracker", "Interview Prep", "Mahalla Development Platform", "Yoshlar Agentligi",
+                 "AI-assisted development (Claude Code)"]:
         if word not in pdf_text:
             fail(f"resume PDF: '{word}' missing")
     print(f"resume PDF pages: {len(reader.pages)}")

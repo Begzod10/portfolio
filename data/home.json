@@ -25,7 +25,8 @@
     "databases": [
       "PostgreSQL",
       "SQLite",
-      "Redis"
+      "Redis",
+      "PostGIS"
     ],
     "tools": [
       "Alembic",
@@ -36,7 +37,11 @@
       "Gunicorn",
       "Nginx",
       "pnpm",
-      "Turborepo"
+      "Turborepo",
+      "GitHub Actions",
+      "pytest",
+      "Sentry",
+      "structlog"
     ],
     "frontend": [
       "HTML",

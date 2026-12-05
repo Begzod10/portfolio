@@ -12,22 +12,22 @@
 <meta charset="utf-8">
 <title>Begzod Jumaniyozov — Resume</title>
 <style>
-  @page { size: A4; margin: 13mm 14mm; }
+  @page { size: A4; margin: 11mm 13mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.4pt; line-height: 1.38; color: #1d2330; }
+  body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9pt; line-height: 1.32; color: #1d2330; }
   a { color: #1f4fa8; text-decoration: none; }
   header { border-bottom: 2px solid #1f4fa8; padding-bottom: 7px; margin-bottom: 4px; }
   h1 { font-size: 21pt; margin: 0; letter-spacing: .3px; }
   .title { font-size: 10.5pt; font-weight: 600; color: #1f4fa8; margin: 2px 0 6px; }
   .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 18px; font-size: 8.8pt; }
   .contacts b { color: #555; font-weight: 600; }
-  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f4fa8; border-bottom: 1px solid #c9d3e6; padding-bottom: 2px; margin: 11px 0 5px; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f4fa8; border-bottom: 1px solid #c9d3e6; padding-bottom: 2px; margin: 9px 0 4px; }
   p { margin: 0; }
   .skills { display: grid; grid-template-columns: 105px 1fr; gap: 2px 8px; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
-  .item { margin-bottom: 7px; break-inside: avoid; }
+  .item { margin-bottom: 5px; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
   .head .when { font-weight: 400; color: #555; white-space: nowrap; }
   .stack { color: #555; font-size: 8.6pt; margin: 1px 0 2px; }
@@ -57,10 +57,11 @@
 <h2>Skills</h2>
 <dl class="skills">
   <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Dart, SQL</dd>
-  <dt>Backend</dt><dd>FastAPI, Django, Flask, SQLAlchemy (async), Alembic, Pydantic, Celery, REST APIs (JWT/OTP), WebSockets, Aiogram</dd>
+  <dt>Backend</dt><dd>FastAPI, Django, Flask, SQLAlchemy (async), Alembic, Pydantic, Celery, REST APIs (JWT/OTP), WebSocket, Aiogram, pytest</dd>
   <dt>Frontend/Mobile</dt><dd>React, Vite, TanStack Router/Query, Zustand, Tailwind CSS, Flutter (Riverpod)</dd>
-  <dt>Databases</dt><dd>PostgreSQL, Redis, SQLite</dd>
-  <dt>DevOps</dt><dd>Docker, Docker Compose, Nginx, Gunicorn, Ubuntu Server, systemd, Cloudflare DNS, SSL/TLS, CI/CD, Git, pnpm + Turborepo</dd>
+  <dt>Databases</dt><dd>PostgreSQL, PostGIS, Redis, SQLite</dd>
+  <dt>DevOps</dt><dd>Docker, Docker Compose, Nginx, Gunicorn, Ubuntu Server, systemd, Cloudflare DNS, SSL/TLS, GitHub Actions CI/CD, Git, Turborepo monorepo (pnpm), Sentry / structlog</dd>
+  <dt>Workflow</dt><dd>AI-assisted development (Claude Code); I own the architecture, code review and deployment</dd>
 </dl>
 
 <div class="two">
@@ -76,6 +77,14 @@
 </div>
 
 <h2>Experience</h2>
+<div class="item">
+  <div class="head"><span>Project Manager / Tech Lead — Turon V2 &amp; Gennis V2 (FastAPI + React rewrite)</span><span class="when">2026 – Present</span></div>
+  <ul>
+    <li>Lead the rewrite of the Turon and Gennis management systems: split and assign tasks across the team.</li>
+    <li>Review the team's code and keep the twin pnpm + Turborepo monorepos consistent.</li>
+    <li>Contribute code on backend and frontend (~260 of 1282 commits in Turon V2, ~337 of 1000 in Gennis V2).</li>
+  </ul>
+</div>
 <div class="item">
   <div class="head"><span>IT Manager &amp; Backend Developer — Turon International School</span><span class="when">2019 – Present</span></div>
   <ul>
@@ -132,44 +141,58 @@
   <div class="head"><span>Gennis V2 &amp; Turon V2 — FastAPI + React Rewrite</span><span class="when">2026 – Present</span></div>
   <div class="stack">pnpm + Turborepo · FastAPI · SQLAlchemy 2.0 (async) · Pydantic v2 · Celery · React 19 · TypeScript · TanStack · Tailwind 4</div>
   <ul>
-    <li>Rewrote the Gennis (Flask) and Turon (Django) systems as twin monorepos: FastAPI backend, React SPA, shared types package.</li>
+    <li>Team rewrite (I was Project Manager / Tech Lead) of the Gennis (Flask) and Turon (Django) systems as twin monorepos: FastAPI backend, React SPA, shared types package.</li>
     <li>Students, teachers, groups, attendance, lesson plans, observations, timetables, finance and CRM; OpenAI-assisted scoring.</li>
     <li>Live at <a href="https://v2.gennis.uz">v2.gennis.uz</a> and <a href="https://admin.tisedu.uz">admin.tisedu.uz</a>; Docker Compose behind NGINX.</li>
   </ul>
 </div>
 <div class="item">
+  <div class="head"><span>Programming Platform — Student Programming Education (<a href="https://tech.gennis.uz">tech.gennis.uz</a>)</span><span class="when">2026</span></div>
+  <div class="stack">FastAPI (async) · SQLAlchemy 2.0 · WebSocket · APScheduler · aiogram · React 19 · C# / .NET · pytest · GitHub Actions — <a href="https://github.com/Begzod10/programming_platform">GitHub</a></div>
+  <ul>
+    <li>Main developer (~501 of 589 commits): courses, interactive exercises, AI-graded projects, team projects, gamification; 203 test files.</li>
+    <li>PcGuard: C# Windows service + sign-in shell that locks learning-center PCs by server rules (unit-tested, not yet rolled out).</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span>Life Tracker — solo project</span><span class="when">2026</span></div>
+  <div class="stack">FastAPI · SQLAlchemy · Alembic · Celery · React · Flutter · telebot</div>
+  <ul><li>Built alone end to end (300 commits): FastAPI backend with Celery and 35 Alembic migrations, React web and Flutter mobile clients.</li></ul>
+</div>
+<div class="item">
+  <div class="head"><span>Interview Prep — team project</span><span class="when">2026</span></div>
+  <div class="stack">FastAPI (async) · Alembic · LLM · React · TypeScript · Docker · Caddy/NGINX</div>
+  <ul><li>Parses job postings, measures skill level and runs adaptive AI mock interviews; 38 migrations, rate limiting and hardening tests (~38 of 123 commits mine).</li></ul>
+</div>
+<div class="item">
+  <div class="head"><span>Mahalla Development Platform — team project</span><span class="when">2026</span></div>
+  <div class="stack">FastAPI · PostgreSQL + PostGIS · React · TypeScript · Docker · NGINX — <a href="https://github.com/Begzod10/mahalla_project">GitHub</a></div>
+  <ul><li>FastAPI + PostGIS geo-data backend with role-based access control (~40 of 73 commits mine).</li></ul>
+</div>
+<div class="item">
+  <div class="head"><span>Yoshlar Agentligi — team project</span><span class="when">2026</span></div>
+  <div class="stack">FastAPI · Alembic · Next.js · Docker · GitHub Actions</div>
+  <ul><li>FastAPI backend with 47 Alembic migrations, request-id middleware and a scheduled DB backup workflow (~107 of 599 commits mine).</li></ul>
+</div>
+<div class="item">
   <div class="head"><span>Sirius Telecom — ISP Backend &amp; Mobile API</span><span class="when">2025</span></div>
   <div class="stack">Django · PostgreSQL · Redis · Docker · NGINX · Celery</div>
-  <ul>
-    <li>Designed REST APIs for auth (JWT/OTP), plans, orders, usage, and support tickets.</li>
-    <li>Integrated payment gateways with webhook verification and idempotent order flows.</li>
-    <li>Added caching and rate limiting; set up logs/metrics/alerts and CI/CD.</li>
-  </ul>
+  <ul><li>REST APIs for auth (JWT/OTP), plans, orders, usage and support tickets; payment webhooks with idempotent order flows.</li></ul>
 </div>
 <div class="item">
   <div class="head"><span>Gennis — Education Center Management System</span><span class="when">2021 – 2025</span></div>
   <div class="stack">Flask · PostgreSQL · Docker · NGINX</div>
-  <ul>
-    <li>Modular platform for multi-branch centers with dynamic scheduling and group tracking.</li>
-    <li>Optimized PostgreSQL + Flask APIs (~40% faster P95).</li>
-    <li>Dockerized deployment with NGINX and CI/CD pipelines.</li>
-  </ul>
+  <ul><li>Modular platform for multi-branch centers; optimized PostgreSQL + Flask APIs (~40% faster P95); Dockerized with NGINX and CI/CD.</li></ul>
 </div>
 <div class="item">
   <div class="head"><span>Turon — School Management Platform</span><span class="when">2024 – 2025</span></div>
   <div class="stack">Django · PostgreSQL · Docker · NGINX · Redis</div>
-  <ul>
-    <li>Attendance, grading, payments with role-based dashboards for staff and parents.</li>
-    <li>Deployed with Django + PostgreSQL behind NGINX and CI/CD.</li>
-  </ul>
+  <ul><li>Attendance, grading and payments with role-based dashboards; Django + PostgreSQL behind NGINX and CI/CD.</li></ul>
 </div>
 <div class="item">
   <div class="head"><span>CutZilla — Barber Booking Telegram Bot</span><span class="when">2025</span></div>
   <div class="stack">Aiogram · SQLAlchemy · PostgreSQL · Celery · Docker</div>
-  <ul>
-    <li>Dynamic booking: services, availability, real-time slots, reminders.</li>
-    <li>Multi-language UX (Uzbek/Russian) with async stack.</li>
-  </ul>
+  <ul><li>Booking with services, availability, real-time slots and reminders; Uzbek/Russian UX on an async stack.</li></ul>
 </div>
 </body>
 </html>

@@ -151,6 +151,7 @@
       "TypeScript"
     ],
     "bullets": [
+      "Project Manager / Tech Lead: split and assigned tasks across the team, did code review and contributed code (~260 of 1282 commits in Turon V2, ~337 of 1000 in Gennis V2).",
       "Twin monorepos (pnpm + Turborepo) with apps/backend, apps/frontend and a shared @gennis/shared / @turon/shared package.",
       "Async FastAPI + SQLAlchemy 2.0 + Pydantic v2 backends with JWT auth and Celery + Redis background jobs on PostgreSQL.",
       "React 19 + TypeScript SPAs (Feature-Sliced Design) with TanStack Router/Query, Zustand and Tailwind CSS 4; Turon's API client is generated from the OpenAPI schema with Orval.",
@@ -187,8 +188,213 @@
       ]
     },
     "meta": {
-      "role": "Backend/Full-stack",
+      "role": "Project Manager / Tech Lead",
       "year": "2026 - Present"
+    }
+  },
+  {
+    "id": "programming_platform",
+    "title": "💻 Programming Platform — Student Programming Education",
+    "description": "An education platform for teaching programming to students, built for Gennis IT: courses with interactive coding exercises, AI-graded projects, AI-formed team projects and gamification. Rosters sync from the Gennis/Turon back-office systems. I wrote most of the code (about 501 of 589 commits).",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "C#"
+    ],
+    "bullets": [
+      "Async FastAPI + SQLAlchemy 2.0 backend on PostgreSQL with Alembic, JWT auth, WebSocket endpoints and APScheduler background jobs.",
+      "AI review pipeline that fetches a student's GitHub repo or ZIP and grades it against the assignment.",
+      "Telegram bot integration with aiogram; React 19 frontend with drag-and-drop exercises.",
+      "PcGuard: a C# Windows service + sign-in shell that locks learning-center PCs based on server rules (compiles and unit-tested; not yet rolled out on Windows).",
+      "203 test files and GitHub Actions CI/CD."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/programming_platform",
+      "live": "https://tech.gennis.uz"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy (async)",
+        "WebSocket",
+        "APScheduler",
+        "aiogram",
+        "pytest"
+      ],
+      "frontend": [
+        "React 19",
+        "React Router",
+        "dnd-kit"
+      ],
+      "other": [
+        "C# / .NET (Windows service)"
+      ],
+      "infra": [
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    "meta": {
+      "role": "Main developer",
+      "year": "2026"
+    }
+  },
+  {
+    "id": "life_tracker",
+    "title": "📈 Life Tracker",
+    "description": "A life-tracking app built solo end to end (all 300 commits): FastAPI backend, React web app and Flutter mobile app.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "Flutter"
+    ],
+    "bullets": [
+      "Solo project: backend, web and mobile clients.",
+      "FastAPI backend with Celery background jobs and 35 Alembic migrations.",
+      "React web client, Flutter mobile client and a Telegram bot (telebot).",
+      "Deployed via a GitHub Actions deploy workflow."
+    ],
+    "links": {},
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "Alembic",
+        "Celery"
+      ],
+      "frontend": [
+        "React",
+        "Flutter"
+      ],
+      "infra": [
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    "meta": {
+      "role": "Solo full-stack developer",
+      "year": "2026"
+    }
+  },
+  {
+    "id": "interview_prep",
+    "title": "🎯 Interview Prep",
+    "description": "Team project that prepares a developer for a specific job: it parses real job postings, measures actual skill level and runs adaptive AI mock interviews.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript"
+    ],
+    "bullets": [
+      "Team project; about 38 of 123 commits are mine.",
+      "Async FastAPI backend with LLM integration and 38 Alembic migrations.",
+      "Hardened production setup: rate limiting, hardening tests, Docker with Caddy/nginx, release workflow."
+    ],
+    "links": {},
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy (async)",
+        "Alembic",
+        "LLM"
+      ],
+      "frontend": [
+        "React",
+        "TypeScript"
+      ],
+      "infra": [
+        "Docker",
+        "Caddy / NGINX",
+        "GitHub Actions"
+      ]
+    },
+    "meta": {
+      "role": "Backend developer (team)",
+      "year": "2026"
+    }
+  },
+  {
+    "id": "mahalla_platform",
+    "title": "🗺️ Mahalla Development Platform",
+    "description": "Team project: a FastAPI + PostGIS backend with a React + TypeScript frontend for mahalla (neighbourhood) development data.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "PostGIS",
+      "React"
+    ],
+    "bullets": [
+      "Team project; about 40 of 73 commits are mine.",
+      "FastAPI backend with PostGIS geo data (GeoAlchemy) and role-based access control.",
+      "Production Docker setup behind NGINX."
+    ],
+    "links": {
+      "github": "https://github.com/Begzod10/mahalla_project"
+    },
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL + PostGIS",
+        "GeoAlchemy"
+      ],
+      "frontend": [
+        "React",
+        "TypeScript"
+      ],
+      "infra": [
+        "Docker",
+        "NGINX"
+      ]
+    },
+    "meta": {
+      "role": "Backend developer (team)",
+      "year": "2026"
+    }
+  },
+  {
+    "id": "yoshlar_agentligi",
+    "title": "🏛️ Yoshlar Agentligi",
+    "description": "Team project: a FastAPI backend with a Next.js frontend for a youth agency platform.",
+    "images": [],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Next.js"
+    ],
+    "bullets": [
+      "Team project; about 107 of 599 commits are mine.",
+      "FastAPI backend with 47 Alembic migrations, request-id middleware and structured logging.",
+      "Next.js (App Router) frontend; Docker deployment and a scheduled database backup workflow."
+    ],
+    "links": {},
+    "tech": {
+      "backend": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "Alembic"
+      ],
+      "frontend": [
+        "Next.js"
+      ],
+      "infra": [
+        "Docker",
+        "GitHub Actions (DB backup)"
+      ]
+    },
+    "meta": {
+      "role": "Backend developer (team)",
+      "year": "2026"
     }
   },
   {

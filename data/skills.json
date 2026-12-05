@@ -47,6 +47,10 @@
     },
     {
       "name": "Flutter"
+    },
+    {
+      "name": "WebSocket",
+      "icon": "/images/skills/rest.png"
     }
   ],
   "Databases": [
@@ -61,6 +65,10 @@
     {
       "name": "Redis",
       "icon": "/images/skills/redis.png"
+    },
+    {
+      "name": "PostGIS",
+      "icon": "/images/skills/postgresql.png"
     }
   ],
   "Cloud & DevOps": [
@@ -103,6 +111,16 @@
     {
       "name": "Let’s Encrypt / SSL",
       "icon": "/images/skills/lets-encrypt.png"
+    },
+    {
+      "name": "GitHub Actions CI/CD",
+      "icon": "/images/skills/git.png"
+    },
+    {
+      "name": "Turborepo monorepo"
+    },
+    {
+      "name": "Sentry / structlog"
     }
   ],
   "Other": [
@@ -113,6 +131,13 @@
     {
       "name": "Aiogram (Telegram Bots)",
       "icon": "/images/skills/telegram.png"
+    },
+    {
+      "name": "pytest",
+      "icon": "/images/skills/python.png"
+    },
+    {
+      "name": "AI-assisted development (Claude Code)"
     }
   ]
 }
