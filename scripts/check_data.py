@@ -15,6 +15,8 @@ DATA = ROOT / "data"
 PUBLIC = ROOT / "public"
 RESUME_HTML = ROOT / "resume" / "resume.html"
 RESUME_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume.pdf"
+RESUME_RU_HTML = ROOT / "resume" / "resume_ru.html"
+RESUME_RU_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_RU.pdf"
 
 GITHUB = "https://github.com/Begzod10/"
 REQUIRED_PROJECT_KEYS = {"id", "title", "description", "images", "tags", "bullets", "links", "tech", "meta"}
@@ -52,6 +54,8 @@ for f in sorted(DATA.glob("*.json")):
 text_files = [*DATA.glob("*.json"), *(ROOT / "app").rglob("*.ts*"), *(ROOT / "components").rglob("*.tsx")]
 if RESUME_HTML.exists():
     text_files.append(RESUME_HTML)
+if RESUME_RU_HTML.exists():
+    text_files.append(RESUME_RU_HTML)
 for f in text_files:
     for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if FORBIDDEN.search(line):
@@ -140,6 +144,22 @@ else:
         if word not in pdf_text:
             fail(f"resume PDF: '{word}' missing")
     print(f"resume PDF pages: {len(reader.pages)}")
+
+    # 8. Russian resume (translation of resume.html)
+    if not RESUME_RU_HTML.exists() or not RESUME_RU_PDF.exists():
+        fail("resume_ru.html or Begzod_Jumaniyozov_Resume_RU.pdf missing")
+    else:
+        ru_html = RESUME_RU_HTML.read_text(encoding="utf-8")
+        for word in ["Middle Backend", PM_ROLE, GITHUB]:
+            if word not in ru_html:
+                fail(f"resume_ru.html: {word!r} missing")
+        ru = pypdf.PdfReader(str(RESUME_RU_PDF))
+        ru_text = re.sub(r"\s+", " ", " ".join(page.extract_text() or "" for page in ru.pages))
+        if FORBIDDEN.search(ru_text) or re.search(r"сеньор|синьор", ru_text, re.IGNORECASE):
+            fail("RU resume PDF: contains 'Senior'")
+        if len(ru.pages) > 2:
+            fail(f"RU resume PDF: {len(ru.pages)} pages, max 2")
+        print(f"RU resume PDF pages: {len(ru.pages)}")
 
 if errors:
     print(f"FAIL ({len(errors)}):")
