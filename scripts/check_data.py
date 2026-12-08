@@ -43,6 +43,15 @@ OLD_EMAIL = "rimefara22"
 NEW_EMAIL = "begzod0766@gmail.com"
 
 
+def orphan_heading_checks(label, reader, html):
+    """A section heading must not be the last line of a page (its content starts on the next page)."""
+    headings = {re.sub(r"<[^>]+>", "", h).strip().upper() for h in re.findall(r"<h2>(.*?)</h2>", html)}
+    for i, page in enumerate(reader.pages[:-1], 1):
+        lines = [ln.strip() for ln in (page.extract_text() or "").splitlines() if ln.strip()]
+        if lines and lines[-1].upper() in headings:
+            fail(f"{label}: heading {lines[-1]!r} is alone at the bottom of page {i}")
+
+
 def ats_checks(label, raw_text, html, must_lines, name_line="Begzod Jumaniyozov"):
     """ATS parsers read the raw PDF text: no ligature glyphs, phrases on one line, current email."""
     found = sorted({ch for ch in raw_text if ch in LIGATURES})
@@ -153,6 +162,7 @@ else:
     reader = pypdf.PdfReader(str(RESUME_PDF))
     raw_text = "\n".join(page.extract_text() or "" for page in reader.pages)
     pdf_text = re.sub(r"\s+", " ", raw_text)
+    orphan_heading_checks("resume PDF", reader, html if RESUME_HTML.exists() else "")
     ats_checks("resume PDF", raw_text, html if RESUME_HTML.exists() else "", [
         "Project Manager / Tech Lead — Turon V2", "Crash Course on Python", "Full Stack Development Track",
         "English — B2", "Sep 2019 – Present", "Nov 2021 – Present",
@@ -181,6 +191,7 @@ else:
         ru = pypdf.PdfReader(str(RESUME_RU_PDF))
         ru_raw = "\n".join(page.extract_text() or "" for page in ru.pages)
         ru_text = re.sub(r"\s+", " ", ru_raw)
+        orphan_heading_checks("RU resume PDF", ru, ru_html)
         ats_checks("RU resume PDF", ru_raw, ru_html, [
             "Project Manager / Tech Lead — Turon V2", "Full Stack Development Track",
             "Английский — B2", "сен. 2019 – н.в.", "нояб. 2021 – н.в.",
