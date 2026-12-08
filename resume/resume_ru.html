@@ -14,19 +14,21 @@
 <style>
   @page { size: A4; margin: 11mm 13mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9pt; line-height: 1.32; color: #1d2330; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-variant-ligatures: none; font-size: 8.7pt; line-height: 1.32; color: #1d2330; }
   a { color: #1f4fa8; text-decoration: none; }
   header { border-bottom: 2px solid #1f4fa8; padding-bottom: 7px; margin-bottom: 4px; }
   h1 { font-size: 21pt; margin: 0; letter-spacing: .3px; }
   .title { font-size: 10.5pt; font-weight: 600; color: #1f4fa8; margin: 2px 0 6px; }
-  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 18px; font-size: 8.8pt; }
+  .contacts { font-size: 8.8pt; }
+  .contacts span { display: inline-block; white-space: nowrap; }
+  .contacts span + span::before { content: " | "; color: #999; }
   .contacts b { color: #555; font-weight: 600; }
   h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f4fa8; border-bottom: 1px solid #c9d3e6; padding-bottom: 2px; margin: 9px 0 4px; }
   p { margin: 0; }
   .skills { display: grid; grid-template-columns: 120px 1fr; gap: 2px 8px; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  .two { display: block; }
   .item { margin-bottom: 5px; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
   .head .when { font-weight: 400; color: #555; white-space: nowrap; }
@@ -42,7 +44,7 @@
   <div class="title">Middle Backend-разработчик │ Архитектор API и баз данных │ Специалист по Cloud и DevOps</div>
   <div class="contacts">
     <span><b>Телефон:</b> +998 99 365 6845</span>
-    <span><b>Email:</b> <a href="mailto:rimefara22@gmail.com">rimefara22@gmail.com</a></span>
+    <span><b>Email:</b> <a href="mailto:begzod0766@gmail.com">begzod0766@gmail.com</a></span>
     <span><b>Портфолио:</b> <a href="https://jumaniyozov.uz/">https://jumaniyozov.uz/</a></span>
     <span><b>GitHub:</b> <a href="https://github.com/Begzod10/">https://github.com/Begzod10/</a></span>
     <span><b>Telegram:</b> <a href="https://t.me/begzod_jumaniyozov">https://t.me/begzod_jumaniyozov</a></span>
@@ -67,12 +69,14 @@
 <div class="two">
   <div>
     <h2>Языки</h2>
-    <p>Английский — понимание 70%, разговорный 40%<br>Русский — понимание 90%, разговорный 60%</p>
+    <p>Английский — B2 (выше среднего)<br>Русский — B2 (выше среднего)</p>
   </div>
   <div>
     <h2>Сертификаты</h2>
     <p><b>Crash Course on Python</b> — Google, Coursera (14.09.2020)<br>
-    <span class="links">Проверка: <a href="https://coursera.org/verify/VRNNFGXLZTVE">coursera.org/verify/VRNNFGXLZTVE</a></span></p>
+    <span class="links">Проверка: <a href="https://coursera.org/verify/VRNNFGXLZTVE">coursera.org/verify/VRNNFGXLZTVE</a></span><br>
+    <b>Full Stack Development Track</b> — Udacity, One Million Uzbek Coders (сентябрь 2020)<br>
+    <span class="links">Проверка: <a href="https://confirm.udacity.com/XWK2WDKC">confirm.udacity.com/XWK2WDKC</a></span></p>
   </div>
 </div>
 
@@ -86,7 +90,7 @@
   </ul>
 </div>
 <div class="item">
-  <div class="head"><span>IT-менеджер и Backend-разработчик — Turon International School</span><span class="when">2019 – н.в.</span></div>
+  <div class="head"><span>IT-менеджер и Backend-разработчик — Turon International School</span><span class="when">сен. 2019 – н.в.</span></div>
   <ul>
     <li>Разработал и поддерживаю полноценные системы управления учебным процессом: запись, посещаемость, оплаты и отчётность.</li>
     <li>Автоматизировал процессы между отделами — объединил модули учеников, учителей и финансов в одну платформу.</li>
@@ -94,7 +98,7 @@
   </ul>
 </div>
 <div class="item">
-  <div class="head"><span>Lead Backend Engineer — образовательная платформа Gennis</span><span class="when">2021 – н.в.</span></div>
+  <div class="head"><span>Lead Backend Engineer — образовательная платформа Gennis</span><span class="when">нояб. 2021 – н.в.</span></div>
   <ul>
     <li>Спроектировал масштабируемые API на Django и Flask для учебных центров с несколькими филиалами.</li>
     <li>Интегрировал Celery, Redis и PostgreSQL для асинхронных задач и аналитики данных.</li>

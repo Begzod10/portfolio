@@ -38,6 +38,27 @@ def fail(msg):
     errors.append(msg)
 
 
+LIGATURES = "\ufb01\ufb02\ufb03\ufb00\ufb04"
+OLD_EMAIL = "rimefara22"
+NEW_EMAIL = "begzod0766@gmail.com"
+
+
+def ats_checks(label, raw_text, html, must_lines, name_line="Begzod Jumaniyozov"):
+    """ATS parsers read the raw PDF text: no ligature glyphs, phrases on one line, current email."""
+    found = sorted({ch for ch in raw_text if ch in LIGATURES})
+    if found:
+        fail(f"{label}: ligature glyphs {found} in PDF text")
+    if OLD_EMAIL in raw_text or OLD_EMAIL in html:
+        fail(f"{label}: old email {OLD_EMAIL!r} still present")
+    if NEW_EMAIL not in raw_text:
+        fail(f"{label}: {NEW_EMAIL!r} missing from PDF text")
+    if not raw_text.startswith(name_line):
+        fail(f"{label}: name heading does not extract as one line")
+    for line in must_lines:
+        if line not in raw_text:
+            fail(f"{label}: {line!r} not on one line in PDF text")
+
+
 def public_file_exists(src):
     return (PUBLIC / src.lstrip("/")).is_file()
 
@@ -130,8 +151,12 @@ except ImportError:
     fail("pypdf not available: run with a Python that has pypdf for the PDF checks")
 else:
     reader = pypdf.PdfReader(str(RESUME_PDF))
-    # Chrome emits some lines word-per-text-run; collapse whitespace before matching.
-    pdf_text = re.sub(r"\s+", " ", " ".join(page.extract_text() or "" for page in reader.pages))
+    raw_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    pdf_text = re.sub(r"\s+", " ", raw_text)
+    ats_checks("resume PDF", raw_text, html if RESUME_HTML.exists() else "", [
+        "Project Manager / Tech Lead — Turon V2", "Crash Course on Python", "Full Stack Development Track",
+        "English — B2", "Sep 2019 – Present", "Nov 2021 – Present",
+    ])
     if FORBIDDEN.search(pdf_text):
         fail("resume PDF: contains 'Senior'")
     if "Middle Backend Developer" not in pdf_text:
@@ -154,7 +179,12 @@ else:
             if word not in ru_html:
                 fail(f"resume_ru.html: {word!r} missing")
         ru = pypdf.PdfReader(str(RESUME_RU_PDF))
-        ru_text = re.sub(r"\s+", " ", " ".join(page.extract_text() or "" for page in ru.pages))
+        ru_raw = "\n".join(page.extract_text() or "" for page in ru.pages)
+        ru_text = re.sub(r"\s+", " ", ru_raw)
+        ats_checks("RU resume PDF", ru_raw, ru_html, [
+            "Project Manager / Tech Lead — Turon V2", "Full Stack Development Track",
+            "Английский — B2", "сен. 2019 – н.в.", "нояб. 2021 – н.в.",
+        ], name_line="Бегзод Жуманиязов (Begzod Jumaniyozov)")
         if FORBIDDEN.search(ru_text) or re.search(r"сеньор|синьор", ru_text, re.IGNORECASE):
             fail("RU resume PDF: contains 'Senior'")
         if len(ru.pages) > 2:
