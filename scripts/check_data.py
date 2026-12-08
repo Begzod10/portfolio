@@ -166,6 +166,7 @@ else:
     ats_checks("resume PDF", raw_text, html if RESUME_HTML.exists() else "", [
         "Project Manager / Tech Lead — Turon V2", "Crash Course on Python", "Full Stack Development Track",
         "English — B2", "Sep 2019 – Present", "Nov 2021 – Present",
+        "LLM API integration (OpenAI, Gemini)", "PostGIS (geospatial data)",
     ])
     if FORBIDDEN.search(pdf_text):
         fail("resume PDF: contains 'Senior'")
@@ -195,6 +196,7 @@ else:
         ats_checks("RU resume PDF", ru_raw, ru_html, [
             "Project Manager / Tech Lead — Turon V2", "Full Stack Development Track",
             "Английский — B2", "сен. 2019 – н.в.", "нояб. 2021 – н.в.",
+            "Интеграция LLM API (OpenAI, Gemini)", "PostGIS (геоданные, geospatial)",
         ], name_line="Бегзод Жуманиязов (Begzod Jumaniyozov)")
         if FORBIDDEN.search(ru_text) or re.search(r"сеньор|синьор", ru_text, re.IGNORECASE):
             fail("RU resume PDF: contains 'Senior'")
