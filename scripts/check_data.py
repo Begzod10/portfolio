@@ -17,6 +17,8 @@ RESUME_HTML = ROOT / "resume" / "resume.html"
 RESUME_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume.pdf"
 RESUME_RU_HTML = ROOT / "resume" / "resume_ru.html"
 RESUME_RU_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_RU.pdf"
+RESUME_FS_HTML = ROOT / "resume" / "resume_fullstack.html"
+RESUME_FS_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_Fullstack.pdf"
 
 GITHUB = "https://github.com/Begzod10/"
 REQUIRED_PROJECT_KEYS = {"id", "title", "description", "images", "tags", "bullets", "links", "tech", "meta"}
@@ -203,6 +205,25 @@ else:
         if len(ru.pages) > 2:
             fail(f"RU resume PDF: {len(ru.pages)} pages, max 2")
         print(f"RU resume PDF pages: {len(ru.pages)}")
+
+    # 9. Fullstack variant (same facts as resume.html, fullstack title/summary/skills order)
+    if not RESUME_FS_HTML.exists() or not RESUME_FS_PDF.exists():
+        fail("resume_fullstack.html or Begzod_Jumaniyozov_Resume_Fullstack.pdf missing")
+    else:
+        fs_html = RESUME_FS_HTML.read_text(encoding="utf-8")
+        fs = pypdf.PdfReader(str(RESUME_FS_PDF))
+        fs_raw = "\n".join(page.extract_text() or "" for page in fs.pages)
+        if FORBIDDEN.search(fs_raw):
+            fail("fullstack resume PDF: contains 'Senior'")
+        if len(fs.pages) > 2:
+            fail(f"fullstack resume PDF: {len(fs.pages)} pages, max 2")
+        orphan_heading_checks("fullstack resume PDF", fs, fs_html)
+        ats_checks("fullstack resume PDF", fs_raw, fs_html, [
+            "Fullstack Developer", "Project Manager / Tech Lead — Turon V2", "React", "TypeScript",
+            "LLM API integration (OpenAI, Gemini)", "English — B2", "Sep 2019 – Present", "Nov 2021 – Present",
+            "Full Stack Development Track",
+        ])
+        print(f"fullstack resume PDF pages: {len(fs.pages)}")
 
 if errors:
     print(f"FAIL ({len(errors)}):")
