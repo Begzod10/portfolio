@@ -17,6 +17,10 @@ RESUME_HTML = ROOT / "resume" / "resume.html"
 RESUME_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume.pdf"
 RESUME_RU_HTML = ROOT / "resume" / "resume_ru.html"
 RESUME_RU_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_RU.pdf"
+RESUME_FS_HTML = ROOT / "resume" / "resume_fullstack.html"
+RESUME_FS_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_Fullstack.pdf"
+RESUME_FS_RU_HTML = ROOT / "resume" / "resume_fullstack_ru.html"
+RESUME_FS_RU_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_Fullstack_RU.pdf"
 
 GITHUB = "https://github.com/Begzod10/"
 REQUIRED_PROJECT_KEYS = {"id", "title", "description", "images", "tags", "bullets", "links", "tech", "meta"}
@@ -36,6 +40,36 @@ errors = []
 
 def fail(msg):
     errors.append(msg)
+
+
+LIGATURES = "\ufb01\ufb02\ufb03\ufb00\ufb04"
+OLD_EMAIL = "rimefara22"
+NEW_EMAIL = "begzod0766@gmail.com"
+
+
+def orphan_heading_checks(label, reader, html):
+    """A section heading must not be the last line of a page (its content starts on the next page)."""
+    headings = {re.sub(r"<[^>]+>", "", h).strip().upper() for h in re.findall(r"<h2>(.*?)</h2>", html)}
+    for i, page in enumerate(reader.pages[:-1], 1):
+        lines = [ln.strip() for ln in (page.extract_text() or "").splitlines() if ln.strip()]
+        if lines and lines[-1].upper() in headings:
+            fail(f"{label}: heading {lines[-1]!r} is alone at the bottom of page {i}")
+
+
+def ats_checks(label, raw_text, html, must_lines, name_line="Begzod Jumaniyozov"):
+    """ATS parsers read the raw PDF text: no ligature glyphs, phrases on one line, current email."""
+    found = sorted({ch for ch in raw_text if ch in LIGATURES})
+    if found:
+        fail(f"{label}: ligature glyphs {found} in PDF text")
+    if OLD_EMAIL in raw_text or OLD_EMAIL in html:
+        fail(f"{label}: old email {OLD_EMAIL!r} still present")
+    if NEW_EMAIL not in raw_text:
+        fail(f"{label}: {NEW_EMAIL!r} missing from PDF text")
+    if not raw_text.startswith(name_line):
+        fail(f"{label}: name heading does not extract as one line")
+    for line in must_lines:
+        if line not in raw_text:
+            fail(f"{label}: {line!r} not on one line in PDF text")
 
 
 def public_file_exists(src):
@@ -130,8 +164,14 @@ except ImportError:
     fail("pypdf not available: run with a Python that has pypdf for the PDF checks")
 else:
     reader = pypdf.PdfReader(str(RESUME_PDF))
-    # Chrome emits some lines word-per-text-run; collapse whitespace before matching.
-    pdf_text = re.sub(r"\s+", " ", " ".join(page.extract_text() or "" for page in reader.pages))
+    raw_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    pdf_text = re.sub(r"\s+", " ", raw_text)
+    orphan_heading_checks("resume PDF", reader, html if RESUME_HTML.exists() else "")
+    ats_checks("resume PDF", raw_text, html if RESUME_HTML.exists() else "", [
+        "Project Manager / Tech Lead — Turon V2", "Crash Course on Python", "Full Stack Development Track",
+        "English — B2", "Russian — B1", "Sep 2019 – Present", "Nov 2021 – Present",
+        "LLM API integration (OpenAI, Gemini)", "PostGIS (geospatial data)",
+    ])
     if FORBIDDEN.search(pdf_text):
         fail("resume PDF: contains 'Senior'")
     if "Middle Backend Developer" not in pdf_text:
@@ -154,12 +194,57 @@ else:
             if word not in ru_html:
                 fail(f"resume_ru.html: {word!r} missing")
         ru = pypdf.PdfReader(str(RESUME_RU_PDF))
-        ru_text = re.sub(r"\s+", " ", " ".join(page.extract_text() or "" for page in ru.pages))
+        ru_raw = "\n".join(page.extract_text() or "" for page in ru.pages)
+        ru_text = re.sub(r"\s+", " ", ru_raw)
+        orphan_heading_checks("RU resume PDF", ru, ru_html)
+        ats_checks("RU resume PDF", ru_raw, ru_html, [
+            "Project Manager / Tech Lead — Turon V2", "Full Stack Development Track",
+            "Английский — B2", "Русский — B1", "сен. 2019 – н.в.", "нояб. 2021 – н.в.",
+            "Интеграция LLM API (OpenAI, Gemini)", "PostGIS (геоданные, geospatial)",
+        ], name_line="Бегзод Жуманиязов (Begzod Jumaniyozov)")
         if FORBIDDEN.search(ru_text) or re.search(r"сеньор|синьор", ru_text, re.IGNORECASE):
             fail("RU resume PDF: contains 'Senior'")
         if len(ru.pages) > 2:
             fail(f"RU resume PDF: {len(ru.pages)} pages, max 2")
         print(f"RU resume PDF pages: {len(ru.pages)}")
+
+    # 9. Fullstack variant (same facts as resume.html, fullstack title/summary/skills order)
+    if not RESUME_FS_HTML.exists() or not RESUME_FS_PDF.exists():
+        fail("resume_fullstack.html or Begzod_Jumaniyozov_Resume_Fullstack.pdf missing")
+    else:
+        fs_html = RESUME_FS_HTML.read_text(encoding="utf-8")
+        fs = pypdf.PdfReader(str(RESUME_FS_PDF))
+        fs_raw = "\n".join(page.extract_text() or "" for page in fs.pages)
+        if FORBIDDEN.search(fs_raw):
+            fail("fullstack resume PDF: contains 'Senior'")
+        if len(fs.pages) > 2:
+            fail(f"fullstack resume PDF: {len(fs.pages)} pages, max 2")
+        orphan_heading_checks("fullstack resume PDF", fs, fs_html)
+        ats_checks("fullstack resume PDF", fs_raw, fs_html, [
+            "Fullstack Developer", "Project Manager / Tech Lead — Turon V2", "React", "TypeScript",
+            "LLM API integration (OpenAI, Gemini)", "English — B2", "Russian — B1", "Sep 2019 – Present", "Nov 2021 – Present",
+            "Full Stack Development Track",
+        ])
+        print(f"fullstack resume PDF pages: {len(fs.pages)}")
+
+    # 10. Russian fullstack variant (translation of resume_fullstack.html)
+    if not RESUME_FS_RU_HTML.exists() or not RESUME_FS_RU_PDF.exists():
+        fail("resume_fullstack_ru.html or Begzod_Jumaniyozov_Resume_Fullstack_RU.pdf missing")
+    else:
+        fsr_html = RESUME_FS_RU_HTML.read_text(encoding="utf-8")
+        fsr = pypdf.PdfReader(str(RESUME_FS_RU_PDF))
+        fsr_raw = "\n".join(page.extract_text() or "" for page in fsr.pages)
+        if FORBIDDEN.search(fsr_raw) or re.search(r"сеньор|синьор", fsr_raw, re.IGNORECASE):
+            fail("RU fullstack resume PDF: contains 'Senior'")
+        if len(fsr.pages) > 2:
+            fail(f"RU fullstack resume PDF: {len(fsr.pages)} pages, max 2")
+        orphan_heading_checks("RU fullstack resume PDF", fsr, fsr_html)
+        ats_checks("RU fullstack resume PDF", fsr_raw, fsr_html, [
+            "Middle Fullstack-разработчик", "Project Manager / Tech Lead — Turon V2", "React", "TypeScript",
+            "Интеграция LLM API (OpenAI, Gemini)", "Английский — B2", "Русский — B1", "сен. 2019 – н.в.",
+            "Full Stack Development Track",
+        ], name_line="Бегзод Жуманиязов (Begzod Jumaniyozov)")
+        print(f"RU fullstack resume PDF pages: {len(fsr.pages)}")
 
 if errors:
     print(f"FAIL ({len(errors)}):")

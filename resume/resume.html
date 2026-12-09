@@ -14,19 +14,21 @@
 <style>
   @page { size: A4; margin: 11mm 13mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9pt; line-height: 1.32; color: #1d2330; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-variant-ligatures: none; font-size: 9pt; line-height: 1.32; color: #1d2330; }
   a { color: #1f4fa8; text-decoration: none; }
   header { border-bottom: 2px solid #1f4fa8; padding-bottom: 7px; margin-bottom: 4px; }
   h1 { font-size: 21pt; margin: 0; letter-spacing: .3px; }
   .title { font-size: 10.5pt; font-weight: 600; color: #1f4fa8; margin: 2px 0 6px; }
-  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 18px; font-size: 8.8pt; }
+  .contacts { font-size: 8.8pt; }
+  .contacts span { display: inline-block; white-space: nowrap; }
+  .contacts span + span::before { content: " | "; color: #999; }
   .contacts b { color: #555; font-weight: 600; }
-  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f4fa8; border-bottom: 1px solid #c9d3e6; padding-bottom: 2px; margin: 9px 0 4px; }
+  h2 { break-after: avoid; page-break-after: avoid; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f4fa8; border-bottom: 1px solid #c9d3e6; padding-bottom: 2px; margin: 9px 0 4px; }
   p { margin: 0; }
   .skills { display: grid; grid-template-columns: 105px 1fr; gap: 2px 8px; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  .two { display: block; }
   .item { margin-bottom: 5px; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
   .head .when { font-weight: 400; color: #555; white-space: nowrap; }
@@ -42,7 +44,7 @@
   <div class="title">Middle Backend Developer │ API &amp; Database Architect │ Cloud &amp; DevOps Specialist</div>
   <div class="contacts">
     <span><b>Phone:</b> +998 99 365 6845</span>
-    <span><b>Email:</b> <a href="mailto:rimefara22@gmail.com">rimefara22@gmail.com</a></span>
+    <span><b>Email:</b> <a href="mailto:begzod0766@gmail.com">begzod0766@gmail.com</a></span>
     <span><b>Portfolio:</b> <a href="https://jumaniyozov.uz/">https://jumaniyozov.uz/</a></span>
     <span><b>GitHub:</b> <a href="https://github.com/Begzod10/">https://github.com/Begzod10/</a></span>
     <span><b>Telegram:</b> <a href="https://t.me/begzod_jumaniyozov">https://t.me/begzod_jumaniyozov</a></span>
@@ -59,7 +61,8 @@
   <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Dart, SQL</dd>
   <dt>Backend</dt><dd>FastAPI, Django, Flask, SQLAlchemy (async), Alembic, Pydantic, Celery, REST APIs (JWT/OTP), WebSocket, Aiogram, pytest</dd>
   <dt>Frontend/Mobile</dt><dd>React, Vite, TanStack Router/Query, Zustand, Tailwind CSS, Flutter (Riverpod)</dd>
-  <dt>Databases</dt><dd>PostgreSQL, PostGIS, Redis, SQLite</dd>
+  <dt>AI / LLM</dt><dd>LLM API integration (OpenAI, Gemini), real-time voice assistant over WebSocket (OpenAI Realtime / Gemini Live), AI-graded projects and AI mock interviews</dd>
+  <dt>Databases</dt><dd>PostgreSQL, PostGIS (geospatial data), Redis, SQLite</dd>
   <dt>DevOps</dt><dd>Docker, Docker Compose, Nginx, Gunicorn, Ubuntu Server, systemd, Cloudflare DNS, SSL/TLS, GitHub Actions CI/CD, Git, Turborepo monorepo (pnpm), Sentry / structlog</dd>
   <dt>Workflow</dt><dd>AI-assisted development (Claude Code); I own the architecture, code review and deployment</dd>
 </dl>
@@ -67,12 +70,14 @@
 <div class="two">
   <div>
     <h2>Languages</h2>
-    <p>English — Listening 70%, Speaking 40%<br>Russian — Listening 90%, Speaking 60%</p>
+    <p>English — B2 (Upper-Intermediate)<br>Russian — B1 (Intermediate)</p>
   </div>
   <div>
     <h2>Certificates</h2>
     <p><b>Crash Course on Python</b> — Google, Coursera (14.09.2020)<br>
-    <span class="links">Verify: <a href="https://coursera.org/verify/VRNNFGXLZTVE">coursera.org/verify/VRNNFGXLZTVE</a></span></p>
+    <span class="links">Verify: <a href="https://coursera.org/verify/VRNNFGXLZTVE">coursera.org/verify/VRNNFGXLZTVE</a></span><br>
+    <b>Full Stack Development Track</b> — Udacity, One Million Uzbek Coders (September 2020)<br>
+    <span class="links">Verify: <a href="https://confirm.udacity.com/XWK2WDKC">confirm.udacity.com/XWK2WDKC</a></span></p>
   </div>
 </div>
 
@@ -86,7 +91,7 @@
   </ul>
 </div>
 <div class="item">
-  <div class="head"><span>IT Manager &amp; Backend Developer — Turon International School</span><span class="when">2019 – Present</span></div>
+  <div class="head"><span>IT Manager &amp; Backend Developer — Turon International School</span><span class="when">Sep 2019 – Present</span></div>
   <ul>
     <li>Developed and maintained complete education management systems for registration, attendance, payments, and reporting.</li>
     <li>Automated workflows across departments — integrating student, teacher, and finance modules into a single platform.</li>
@@ -94,7 +99,7 @@
   </ul>
 </div>
 <div class="item">
-  <div class="head"><span>Lead Backend Engineer — Gennis Education Platform</span><span class="when">2021 – Present</span></div>
+  <div class="head"><span>Lead Backend Engineer — Gennis Education Platform</span><span class="when">Nov 2021 – Present</span></div>
   <ul>
     <li>Designed scalable APIs using Django and Flask for multi-branch educational centers.</li>
     <li>Integrated Celery, Redis, and PostgreSQL to handle asynchronous tasks and data analytics pipelines.</li>
@@ -167,7 +172,7 @@
 <div class="item">
   <div class="head"><span>Mahalla Development Platform — team project</span><span class="when">2026</span></div>
   <div class="stack">FastAPI · PostgreSQL + PostGIS · React · TypeScript · Docker · NGINX — <a href="https://github.com/Begzod10/mahalla_project">GitHub</a></div>
-  <ul><li>FastAPI + PostGIS geo-data backend with role-based access control (~40 of 73 commits mine).</li></ul>
+  <ul><li>FastAPI + PostGIS geospatial data backend with role-based access control (~40 of 73 commits mine).</li></ul>
 </div>
 <div class="item">
   <div class="head"><span>Yoshlar Agentligi — team project</span><span class="when">2026</span></div>
