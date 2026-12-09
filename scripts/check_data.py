@@ -19,6 +19,8 @@ RESUME_RU_HTML = ROOT / "resume" / "resume_ru.html"
 RESUME_RU_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_RU.pdf"
 RESUME_FS_HTML = ROOT / "resume" / "resume_fullstack.html"
 RESUME_FS_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_Fullstack.pdf"
+RESUME_FS_RU_HTML = ROOT / "resume" / "resume_fullstack_ru.html"
+RESUME_FS_RU_PDF = PUBLIC / "images" / "Begzod_Jumaniyozov_Resume_Fullstack_RU.pdf"
 
 GITHUB = "https://github.com/Begzod10/"
 REQUIRED_PROJECT_KEYS = {"id", "title", "description", "images", "tags", "bullets", "links", "tech", "meta"}
@@ -224,6 +226,25 @@ else:
             "Full Stack Development Track",
         ])
         print(f"fullstack resume PDF pages: {len(fs.pages)}")
+
+    # 10. Russian fullstack variant (translation of resume_fullstack.html)
+    if not RESUME_FS_RU_HTML.exists() or not RESUME_FS_RU_PDF.exists():
+        fail("resume_fullstack_ru.html or Begzod_Jumaniyozov_Resume_Fullstack_RU.pdf missing")
+    else:
+        fsr_html = RESUME_FS_RU_HTML.read_text(encoding="utf-8")
+        fsr = pypdf.PdfReader(str(RESUME_FS_RU_PDF))
+        fsr_raw = "\n".join(page.extract_text() or "" for page in fsr.pages)
+        if FORBIDDEN.search(fsr_raw) or re.search(r"сеньор|синьор", fsr_raw, re.IGNORECASE):
+            fail("RU fullstack resume PDF: contains 'Senior'")
+        if len(fsr.pages) > 2:
+            fail(f"RU fullstack resume PDF: {len(fsr.pages)} pages, max 2")
+        orphan_heading_checks("RU fullstack resume PDF", fsr, fsr_html)
+        ats_checks("RU fullstack resume PDF", fsr_raw, fsr_html, [
+            "Middle Fullstack-разработчик", "Project Manager / Tech Lead — Turon V2", "React", "TypeScript",
+            "Интеграция LLM API (OpenAI, Gemini)", "Английский — B2", "Русский — B1", "сен. 2019 – н.в.",
+            "Full Stack Development Track",
+        ], name_line="Бегзод Жуманиязов (Begzod Jumaniyozov)")
+        print(f"RU fullstack resume PDF pages: {len(fsr.pages)}")
 
 if errors:
     print(f"FAIL ({len(errors)}):")
