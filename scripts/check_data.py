@@ -167,7 +167,7 @@ else:
     orphan_heading_checks("resume PDF", reader, html if RESUME_HTML.exists() else "")
     ats_checks("resume PDF", raw_text, html if RESUME_HTML.exists() else "", [
         "Project Manager / Tech Lead — Turon V2", "Crash Course on Python", "Full Stack Development Track",
-        "English — B2", "Sep 2019 – Present", "Nov 2021 – Present",
+        "English — B2", "Russian — B1", "Sep 2019 – Present", "Nov 2021 – Present",
         "LLM API integration (OpenAI, Gemini)", "PostGIS (geospatial data)",
     ])
     if FORBIDDEN.search(pdf_text):
@@ -197,7 +197,7 @@ else:
         orphan_heading_checks("RU resume PDF", ru, ru_html)
         ats_checks("RU resume PDF", ru_raw, ru_html, [
             "Project Manager / Tech Lead — Turon V2", "Full Stack Development Track",
-            "Английский — B2", "сен. 2019 – н.в.", "нояб. 2021 – н.в.",
+            "Английский — B2", "Русский — B1", "сен. 2019 – н.в.", "нояб. 2021 – н.в.",
             "Интеграция LLM API (OpenAI, Gemini)", "PostGIS (геоданные, geospatial)",
         ], name_line="Бегзод Жуманиязов (Begzod Jumaniyozov)")
         if FORBIDDEN.search(ru_text) or re.search(r"сеньор|синьор", ru_text, re.IGNORECASE):
@@ -220,7 +220,7 @@ else:
         orphan_heading_checks("fullstack resume PDF", fs, fs_html)
         ats_checks("fullstack resume PDF", fs_raw, fs_html, [
             "Fullstack Developer", "Project Manager / Tech Lead — Turon V2", "React", "TypeScript",
-            "LLM API integration (OpenAI, Gemini)", "English — B2", "Sep 2019 – Present", "Nov 2021 – Present",
+            "LLM API integration (OpenAI, Gemini)", "English — B2", "Russian — B1", "Sep 2019 – Present", "Nov 2021 – Present",
             "Full Stack Development Track",
         ])
         print(f"fullstack resume PDF pages: {len(fs.pages)}")
