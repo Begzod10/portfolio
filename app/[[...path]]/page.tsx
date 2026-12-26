@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Showcase from "@/components/Showcase";
 import { notFound } from "next/navigation";
 import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
 import Experience from "@/components/Experience";
@@ -91,10 +91,16 @@ export default async function Page(props: Params) {
                   {t("Backend developer", "Бэкенд-разработчик", "Backend dasturchi")} &nbsp; /
                   &nbsp; {t("Tashkent", "Ташкент", "Toshkent")}, UZ
                </small>
-               <h1>
-                  Begzod
-                  <br />
-                  Jumaniyozov
+               <h1 aria-label="Begzod Jumaniyozov">
+                  {["Begzod", "Jumaniyozov"].map((word, row) => (
+                     <span aria-hidden key={word} className="word">
+                        {Array.from(word, (letter, i) => (
+                           <span key={i} style={{ animationDelay: (row * 6 + i) * 29 + "ms" }}>
+                              {letter}
+                           </span>
+                        ))}
+                     </span>
+                  ))}
                </h1>
                <p className="lead">
                   {t(
@@ -103,6 +109,15 @@ export default async function Page(props: Params) {
                      "5 yildan ortiq vaqt davomida Python, FastAPI va PostgreSQL yordamida ta’lim platformalari va AI mahsulotlari uchun API, ma’lumotlar bazalari va avtomatlashtirish vositalarini yarataman."
                   )}
                </p>
+               <div className="metrics">
+                  <span>
+                     <b data-count="5">5</b>+ {t("years", "лет", "yil")}
+                  </span>
+                  <span>
+                     <b data-count={items.length}>{items.length}</b>{" "}
+                     {t("projects", "проектов", "loyiha")}
+                  </span>
+               </div>
                <div className="actions">
                   <a className="btn primary" href={cv(lang)}>
                      {t("View CV", "Резюме", "CV ko‘rish")} <FiArrowUpRight />
@@ -112,24 +127,15 @@ export default async function Page(props: Params) {
                   </a>
                </div>
             </div>
-            <Link className="feature" href={url(lang, "projects/" + hero.slug)}>
-               <figure>
-                  <Image
-                     priority
-                     width={900}
-                     height={505}
-                     sizes="(max-width:840px) 82vw,470px"
-                     src={hero.images[1].src}
-                     alt="Andoza AI"
-                  />
-                  <figcaption>
-                     Andoza AI · {t("3D room studio", "3D-студия", "3D studiya")}
-                     <span>
-                        {t("View project", "Открыть", "Ko‘rish")} <FiArrowUpRight />
-                     </span>
-                  </figcaption>
-               </figure>
-            </Link>
+            <Showcase
+               frames={[hero.images[1].src, hero.images[0].src, hero.images[2].src]}
+               href={url(lang, "projects/" + hero.slug)}
+               labels={[
+                  t("System architecture", "Архитектура", "Tizim arxitekturasi"),
+                  t("Pause", "Пауза", "To‘xtatish"),
+                  t("Play", "Запустить", "Davom ettirish"),
+               ]}
+            />
          </section>
          <section>
             <div className="between heading">
@@ -143,7 +149,7 @@ export default async function Page(props: Params) {
                   <FiArrowRight />
                </Link>
             </div>
-            <div className="cards">
+            <div className="cards stack">
                {["management_v2", "programming_platform", "life_tracker"].map((id) => (
                   <Card item={items.find((p) => p.id === id)!} key={id} lang={lang} />
                ))}

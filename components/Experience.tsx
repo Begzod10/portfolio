@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Lang, tr, cv } from "@/lib/portfolio";
 import data from "@/data/aboutPage.json";
 import skills from "@/data/skills.json";
@@ -90,7 +91,19 @@ export default function Experience({ lang }: { lang: Lang }) {
                <h3>{labels[i]}</h3>
                <div className="tags">
                   {group.map((s) => (
-                     <span key={s.name}>{s.name}</span>
+                     <span key={s.name}>
+                        {s.icon &&
+                           ![
+                              "FastAPI",
+                              "TypeScript",
+                              "React / TypeScript",
+                              "pytest",
+                              "GitHub Actions CI/CD",
+                           ].includes(s.name) && (
+                              <Image width={18} height={18} src={s.icon} alt="" />
+                           )}
+                        {s.name}
+                     </span>
                   ))}
                </div>
             </div>

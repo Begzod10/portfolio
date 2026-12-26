@@ -3,7 +3,15 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { FiArrowLeft, FiArrowRight, FiZoomIn, FiZoomOut, FiMaximize, FiX } from "react-icons/fi";
 import type { ProjectImage } from "@/types/projects";
-export default function Gallery({ images, labels }: { images: ProjectImage[]; labels: string[] }) {
+export default function Gallery({
+   images,
+   labels,
+   slug,
+}: {
+   slug: string;
+   images: ProjectImage[];
+   labels: string[];
+}) {
    const [index, setIndex] = useState(0);
    const [zoom, setZoom] = useState(false);
    const dialog = useRef<HTMLDialogElement>(null);
@@ -51,7 +59,13 @@ export default function Gallery({ images, labels }: { images: ProjectImage[]; la
    );
    return (
       <div className="gallery">
-         <button className="stage" onClick={open} aria-label={labels[2]} {...swipe}>
+         <button
+            className="stage"
+            style={{ viewTransitionName: "project-" + slug }}
+            onClick={open}
+            aria-label={labels[2]}
+            {...swipe}
+         >
             <Image
                fill
                priority
