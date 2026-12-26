@@ -196,7 +196,25 @@
     "id": "programming_platform",
     "title": "💻 Programming Platform — Student Programming Education",
     "description": "An education platform for teaching programming to students, built for Gennis IT: courses with interactive coding exercises, AI-graded projects, AI-formed team projects and gamification. Rosters sync from the Gennis/Turon back-office systems. I wrote most of the code (about 501 of 589 commits).",
-    "images": [],
+    "mainImage": "/images/gennis-tech/overview.webp",
+    "images": [
+      {
+        "src": "/images/gennis-tech/overview.webp",
+        "alt": "Gennis IT HTML and CSS course with progress and lesson cards"
+      },
+      {
+        "src": "/images/gennis-tech/pair.webp",
+        "alt": "Gennis IT exercise matching programming terms to definitions"
+      },
+      {
+        "src": "/images/gennis-tech/play.webp",
+        "alt": "Gennis IT educational games for young learners"
+      },
+      {
+        "src": "/images/gennis-tech/play-daily.webp",
+        "alt": "Gennis IT daily math challenge with multiple-choice answers"
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
