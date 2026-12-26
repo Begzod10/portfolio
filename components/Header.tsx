@@ -31,7 +31,19 @@ export default function Header({
       window.addEventListener("keydown", escape);
       return () => window.removeEventListener("keydown", escape);
    }, []);
-   function toggle() {
+   function toggle(e: React.MouseEvent<HTMLButtonElement>) {
+      const root = document.documentElement;
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+         applyTheme();
+         return;
+      }
+      const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+      root.style.setProperty("--origin", left + width / 2 + "px " + (top + height / 2) + "px");
+      root.classList.add("changing");
+      const transition = document.startViewTransition(applyTheme);
+      transition.finished.finally(() => root.classList.remove("changing"));
+   }
+   function applyTheme() {
       const root = document.documentElement;
       root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
       try {

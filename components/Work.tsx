@@ -2,25 +2,26 @@ import { roleLabel, notesFor } from "@/lib/notes";
 import { categories, Lang, tr, url, WorkItem } from "@/lib/portfolio";
 import { FiArrowUpRight, FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import Link from "next/link";
-import Image from "next/image";
+import Preview from "./Preview";
 import Gallery from "./Gallery";
 import Filters from "./Filters";
 export function Card({ item, lang }: { item: WorkItem; lang: Lang }) {
    return (
-      <Link className="card" href={url(lang, "projects/" + item.slug)}>
-         <div className="cover">
-            <Image
-               fill
-               sizes="(max-width:680px) 91vw,(max-width:1000px) 45vw,380px"
-               src={item.mainImage!}
-               alt=""
-            />
-         </div>
+      <a className="card" href={url(lang, "projects/" + item.slug)}>
+         <Preview
+            slug={item.slug}
+            frames={Array.from(
+               new Set([
+                  item.mainImage!,
+                  ...item.images.filter((i) => !i.h || !i.w || i.w > i.h).map((i) => i.src),
+               ])
+            )}
+         />
          <h3>
             {item.name} <FiArrowUpRight />
          </h3>
          <p>{item.summary}</p>
-      </Link>
+      </a>
    );
 }
 export function Work({ items, lang }: { items: WorkItem[]; lang: Lang }) {
@@ -78,6 +79,7 @@ export function CaseStudy({ item: p, lang, next }: { item: WorkItem; lang: Lang;
             {String(p.meta?.year).replace("Present", t("Present", "сейчас", "hozir"))}
          </div>
          <Gallery
+            slug={p.slug}
             images={images}
             labels={[
                t("Previous", "Назад", "Oldingi"),

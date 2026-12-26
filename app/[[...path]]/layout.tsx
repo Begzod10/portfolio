@@ -1,3 +1,4 @@
+import Motion from "@/components/Motion";
 import "@/styles/globals.css";
 import Header from "@/components/Header";
 import { parse, Params, languages, url } from "@/lib/portfolio";
@@ -18,6 +19,7 @@ export default async function Layout({ children, params }: Params & { children: 
             <a href="#main" className="skip">
                {t("Skip to content", "К содержанию", "Asosiy qismga o‘tish")}
             </a>
+            <Motion key={route} />
             <Header
                key={route}
                lang={lang}
