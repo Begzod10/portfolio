@@ -25,9 +25,16 @@ export const ProjectModal = ({ project }: { project: Project }) => {
             `}
             >
                {images.map((item) => {
+                  const portrait = item.w && item.h && item.h > item.w;
                   return (
-                     <div key={item.src} className={"w-100 h-50 relative shrink-0"}>
-                        <Image fill objectFit={"cover"} src={item.src} alt={item.alt} />
+                     <div key={item.src} className={`relative shrink-0 ${portrait ? "w-50 h-100" : "w-100 max-w-full h-50"}`}>
+                        <Image
+                           fill
+                           sizes={portrait ? "200px" : "400px"}
+                           className={item.w && item.h ? "object-contain" : "object-cover"}
+                           src={item.src}
+                           alt={item.alt}
+                        />
                      </div>
                   );
                })}
