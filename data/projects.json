@@ -3,7 +3,27 @@
     "id": "andoza_ai",
     "title": "🏠 Andoza AI — Home Renovation & Room Design Platform",
     "description": "Andoza AI is a home renovation and room design platform for Uzbekistan. Users measure a room in a short wizard, design it in a browser-based 3D studio, get a deterministic cost estimate (smeta) with live USD/UZS conversion and PDF export, browse an admin-managed catalog of shops, furniture and wallpaper, and find craftsmen.",
-    "images": [],
+    "mainImage": "/images/andoza-ai/overview.webp",
+    "images": [
+      {
+        "src": "/images/andoza-ai/overview.webp",
+        "alt": "Andoza AI room renovation planner",
+        "w": 1800,
+        "h": 950
+      },
+      {
+        "src": "/images/andoza-ai/studio.webp",
+        "alt": "3D room editor with wallpaper, furniture and marble flooring",
+        "w": 1459,
+        "h": 812
+      },
+      {
+        "src": "/images/andoza-ai/catalog.webp",
+        "alt": "Andoza furniture and materials catalog",
+        "w": 1800,
+        "h": 950
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
@@ -53,7 +73,45 @@
     "id": "andoza_ai_mobile",
     "title": "📱 Andoza AI Mobile — Flutter App",
     "description": "Android and iOS app for the Andoza AI platform. Users measure rooms with a measuring wizard, a sketch tool or the iPhone LiDAR scanner, design in the 3D studio (embedded web studio), get estimates, order from shops and find craftsmen. A separate business section serves shop and craftsman owners.",
-    "images": [],
+    "mainImage": "/images/andoza-ai-mobile/cover.webp",
+    "images": [
+      {
+        "src": "/images/andoza-ai-mobile/scan-type.webp",
+        "alt": "LiDAR scan options",
+        "w": 800,
+        "h": 1600
+      },
+      {
+        "src": "/images/andoza-ai-mobile/scan-result.webp",
+        "alt": "Room type selection",
+        "w": 800,
+        "h": 1600
+      },
+      {
+        "src": "/images/andoza-ai-mobile/scan-plan.webp",
+        "alt": "Measured floor plan",
+        "w": 800,
+        "h": 1600
+      },
+      {
+        "src": "/images/andoza-ai-mobile/studio.webp",
+        "alt": "3D bathroom design",
+        "w": 800,
+        "h": 1600
+      },
+      {
+        "src": "/images/andoza-ai-mobile/estimate.webp",
+        "alt": "Renovation estimate by category",
+        "w": 800,
+        "h": 1600
+      },
+      {
+        "src": "/images/andoza-ai-mobile/masters.webp",
+        "alt": "Local craftsmen map",
+        "w": 800,
+        "h": 1600
+      }
+    ],
     "tags": [
       "Flutter",
       "Dart"
@@ -95,7 +153,27 @@
     "id": "management_v2",
     "title": "🏢 Management V2 — Education Holding Management Platform",
     "description": "FastAPI + React platform at the head of the Gennis/Turon education-holding stack. It owns the shared management database, syncs data with Gennis V2 and Turon V2, and runs holding-level features: mission/task tracking, accounting (overheads, salaries, debts), branch and staff management, an AI voice assistant, a Telegram bot, a parent portal and the mobile API.",
-    "images": [],
+    "mainImage": "/images/management-v2/dashboard.webp",
+    "images": [
+      {
+        "src": "/images/management-v2/dashboard.webp",
+        "alt": "Management V2 financial overview by branch with demo figures",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/management-v2/tasks.webp",
+        "alt": "Task creation and review assignments",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/management-v2/login.webp",
+        "alt": "Management V2 sign-in",
+        "w": 1800,
+        "h": 1000
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
@@ -143,7 +221,27 @@
     "id": "gennis_turon_v2",
     "title": "🔁 Gennis V2 & Turon V2 — FastAPI + React Rewrite",
     "description": "Ground-up rewrite of the Gennis (Flask) and Turon (Django) management systems as twin pnpm + Turborepo monorepos: an async FastAPI backend, a React 19 SPA and a shared types package in each. They cover students, teachers, groups, attendance, lesson plans, observations, timetables, finance/payments, salaries and CRM.",
-    "images": [],
+    "mainImage": "/images/gennis-turon-v2/dashboard.webp",
+    "images": [
+      {
+        "src": "/images/gennis-turon-v2/dashboard.webp",
+        "alt": "Turon V2 demo attendance dashboard and calendar",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/gennis-turon-v2/gennis.webp",
+        "alt": "Gennis V2 sign-in",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/gennis-turon-v2/turon.webp",
+        "alt": "Turon V2 sign-in",
+        "w": 1800,
+        "h": 1000
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
@@ -263,7 +361,27 @@
     "id": "life_tracker",
     "title": "📈 Life Tracker",
     "description": "A life-tracking app built solo end to end (all 300 commits): FastAPI backend, React web app and Flutter mobile app.",
-    "images": [],
+    "mainImage": "/images/life-tracker/dashboard.webp",
+    "images": [
+      {
+        "src": "/images/life-tracker/dashboard.webp",
+        "alt": "Life Tracker demo goals, budget and timetable",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/life-tracker/modules.webp",
+        "alt": "Life Tracker module selection",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/life-tracker/login.webp",
+        "alt": "Life Tracker sign-in",
+        "w": 1800,
+        "h": 1000
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
@@ -303,7 +421,27 @@
     "id": "interview_prep",
     "title": "🎯 Interview Prep",
     "description": "Team project that prepares a developer for a specific job: it parses real job postings, measures actual skill level and runs adaptive AI mock interviews.",
-    "images": [],
+    "mainImage": "/images/interview-prep/practice.webp",
+    "images": [
+      {
+        "src": "/images/interview-prep/practice.webp",
+        "alt": "Interview practice with Python and FastAPI selected",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/interview-prep/exam.webp",
+        "alt": "Timed exam skill selection",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/interview-prep/login.webp",
+        "alt": "Interview Prep sign-in",
+        "w": 1800,
+        "h": 1000
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
@@ -343,7 +481,21 @@
     "id": "mahalla_platform",
     "title": "🗺️ Mahalla Development Platform",
     "description": "Team project: a FastAPI + PostGIS backend with a React + TypeScript frontend for mahalla (neighbourhood) development data.",
-    "images": [],
+    "mainImage": "/images/mahalla-platform/dashboard.webp",
+    "images": [
+      {
+        "src": "/images/mahalla-platform/dashboard.webp",
+        "alt": "Mahalla dashboard with sample neighborhood categories",
+        "w": 1800,
+        "h": 1000
+      },
+      {
+        "src": "/images/mahalla-platform/districts.webp",
+        "alt": "District population comparison with sample data",
+        "w": 1800,
+        "h": 1000
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
@@ -383,7 +535,33 @@
     "id": "yoshlar_agentligi",
     "title": "🏛️ Yoshlar Agentligi",
     "description": "Team project: a FastAPI backend with a Next.js frontend for a youth agency platform.",
-    "images": [],
+    "mainImage": "/images/yoshlar-agentligi/map.webp",
+    "images": [
+      {
+        "src": "/images/yoshlar-agentligi/map.webp",
+        "alt": "Interactive district risk map",
+        "w": 1800,
+        "h": 950
+      },
+      {
+        "src": "/images/yoshlar-agentligi/overview.webp",
+        "alt": "Youth monitoring platform overview",
+        "w": 1800,
+        "h": 950
+      },
+      {
+        "src": "/images/yoshlar-agentligi/categories.webp",
+        "alt": "Youth support category selection",
+        "w": 1800,
+        "h": 950
+      },
+      {
+        "src": "/images/yoshlar-agentligi/mission.webp",
+        "alt": "Youth support workflow and platform goals",
+        "w": 1800,
+        "h": 950
+      }
+    ],
     "tags": [
       "Python",
       "FastAPI",
