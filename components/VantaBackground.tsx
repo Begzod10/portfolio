@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react"
 import * as THREE from "three"
-import NET from "vanta/dist/vanta.net.min.js"
 import HALO from "vanta/dist/vanta.halo.min.js"
 
 const VantaBackground: React.FC = () => {

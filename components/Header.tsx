@@ -1,91 +1,96 @@
 "use client";
+import Link from "next/link";
+import { useState, useEffect, useLayoutEffect } from "react";
+import { FiMoon, FiSun, FiMenu, FiX } from "react-icons/fi";
+import type { Lang } from "@/lib/portfolio";
 
-import Container from "@/components/Container";
-import NavLink from "@/components/NavLink";
-import { IoMdMenu } from "react-icons/io";
-import { FaSkullCrossbones } from "react-icons/fa";
-import { useState } from "react";
-
-const options = [
-   {
-      name: "Home",
-      link: "/",
-   },
-   {
-      name: "About",
-      link: "/about",
-   },
-   {
-      name: "Projects",
-      link: "/projects",
-   },
-   {
-      name: "Contact",
-      link: "/contact",
-   },
-];
-
-const Header = () => {
-   const [active, setActive] = useState<boolean>(false);
-
-   const activeClass = active ? `opacity-100 visible` : `opacity-0 invisible`;
-
+export default function Header({
+   lang,
+   labels,
+   links,
+   locales,
+   themeLabel,
+}: {
+   lang: Lang;
+   labels: string[];
+   links: string[];
+   locales: string[];
+   themeLabel: string;
+}) {
+   const [open, setOpen] = useState(false);
+   useLayoutEffect(() => {
+      try {
+         document.documentElement.dataset.theme =
+            localStorage.getItem("theme") === "light" ? "light" : "dark";
+      } catch {}
+   }, []);
+   useEffect(() => {
+      function escape(e: KeyboardEvent) {
+         if (e.key === "Escape") setOpen(false);
+      }
+      window.addEventListener("keydown", escape);
+      return () => window.removeEventListener("keydown", escape);
+   }, []);
+   function toggle() {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+         localStorage.setItem("theme", root.dataset.theme);
+      } catch {}
+   }
    return (
-      <header className={""}>
-         <nav
-            className={"md-max:hidden w-full fixed top-0 left-0 z-100 bg-(--color-background)/76  "}
-         >
-            <Container>
-               <ul className={"flex items-center h-[100px] gap-[60px] col-span-12 "}>
-                  {options.map((item, index) => {
-                     return (
-                        <li key={index} className={"text-(--color-secondary-text)"}>
-                           <NavLink activeClassName={"text-(--color-link-active)"} href={item.link}>
-                              {item.name}
-                           </NavLink>
-                        </li>
-                     );
-                  })}
-               </ul>
-            </Container>
-         </nav>
-
-         <div className={"hidden w-full md-max:block"}>
-            <Container>
-               <div
-                  className={
-                     "p-5 col-span-12 w-full flex items-center justify-end fixed right-0 top-0 z-101 bg-(--color-background)/76"
-                  }
-               >
-                  {!active ? (
-                     <IoMdMenu onClick={() => setActive(true)} className={"text-white w-10 h-10"} />
-                  ) : (
-                     <FaSkullCrossbones
-                        onClick={() => setActive(false)}
-                        className={"text-white w-10 h-10"}
-                     />
-                  )}
-               </div>
-            </Container>
-
-            <div
-               className={`w-[100vw] h-[100vh] bg-black/70 fixed top-0 left-0 z-100 backdrop-blur-md flex items-center justify-center ${activeClass}`}
+      <header>
+         <div className="wrap bar">
+            <Link
+               href={links[0]}
+               className="brand"
+               aria-label="Begzod Jumaniyozov"
+               onClick={() => setOpen(false)}
             >
-               <ul className={"flex flex-col gap-[60px]"}>
-                  {options.map((item, index) => {
-                     return (
-                        <li key={index} className={"text-(--color-secondary-text) font-bold"}>
-                           <NavLink activeClassName={"text-(--color-link-active)"} href={item.link}>
-                              {item.name}
-                           </NavLink>
-                        </li>
-                     );
-                  })}
-               </ul>
+               B<span>egzod </span>J<span>umaniyozov</span>
+               <b>.</b>
+            </Link>
+            <nav id="nav" className={open ? "open" : ""}>
+               {links.slice(1).map((href, i) => (
+                  <Link
+                     key={href}
+                     onClick={() => setOpen(false)}
+                     className={i === 2 ? "btn outline" : ""}
+                     href={href}
+                  >
+                     {labels[i]}
+                  </Link>
+               ))}
+            </nav>
+            <div className="tools">
+               <select
+                  aria-label={labels[3]}
+                  value={lang}
+                  onChange={(e) => {
+                     window.location.assign(locales[e.currentTarget.selectedIndex]);
+                  }}
+               >
+                  {["en", "ru", "uz"].map((l) => (
+                     <option key={l} value={l}>
+                        {l.toUpperCase()}
+                     </option>
+                  ))}
+               </select>
+               <button className="icon" aria-label={themeLabel} title={themeLabel} onClick={toggle}>
+                  <FiSun className="sun" />
+                  <FiMoon className="moon" />
+               </button>
+               <button
+                  className="icon menu"
+                  aria-controls="nav"
+                  aria-expanded={open}
+                  aria-label={labels[4]}
+                  onClick={() => setOpen(!open)}
+               >
+                  {open ? <FiX /> : <FiMenu />}
+               </button>
             </div>
          </div>
       </header>
    );
-};
-
-export default Header;
+}
