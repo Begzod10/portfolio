@@ -25,10 +25,10 @@
   .contacts b { color: #555; font-weight: 600; }
   h2 { break-after: avoid; page-break-after: avoid; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f4fa8; border-bottom: 1px solid #c9d3e6; padding-bottom: 2px; margin: 9px 0 4px; }
   p { margin: 0; }
-  .skills { display: grid; grid-template-columns: 105px 1fr; gap: 2px 8px; }
+  .skills { display: grid; grid-template-columns: 112px 1fr; gap: 2px 8px; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; }
-  .two { display: block; }
+  .item ul { margin-top: 1px; }
   .item { margin-bottom: 5px; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
   .head .when { font-weight: 400; color: #555; white-space: nowrap; }
@@ -41,163 +41,40 @@
 <body>
 <header>
   <h1>Begzod Jumaniyozov</h1>
-  <div class="title">Middle Backend Developer │ API &amp; Database Architect │ Cloud &amp; DevOps Specialist</div>
+  <div class="title">Middle Backend Developer │ Python (FastAPI, Django) · PostgreSQL</div>
   <div class="contacts">
     <span><b>Phone:</b> +998 99 365 6845</span>
     <span><b>Email:</b> <a href="mailto:begzod0766@gmail.com">begzod0766@gmail.com</a></span>
-    <span><b>Portfolio:</b> <a href="https://jumaniyozov.uz/">https://jumaniyozov.uz/</a></span>
-    <span><b>GitHub:</b> <a href="https://github.com/Begzod10/">https://github.com/Begzod10/</a></span>
-    <span><b>Telegram:</b> <a href="https://t.me/begzod_jumaniyozov">https://t.me/begzod_jumaniyozov</a></span>
-    <span><b>Instagram:</b> <a href="https://www.instagram.com/begzod_jumaniyozov_/">https://www.instagram.com/begzod_jumaniyozov_/</a></span>
+    <span><b>Portfolio:</b> <a href="https://jumaniyozov.uz/">jumaniyozov.uz</a></span>
+    <span><b>GitHub:</b> <a href="https://github.com/Begzod10/">github.com/Begzod10</a></span>
+    <span><b>Telegram:</b> <a href="https://t.me/begzod_jumaniyozov">t.me/begzod_jumaniyozov</a></span>
     <span><b>Location:</b> Tashkent, Uzbekistan</span>
   </div>
 </header>
-
 <h2>Summary</h2>
-<p>I’m Begzod Jumaniyozov — a backend developer with over 5 years of experience in architecting APIs, optimizing databases, and deploying scalable cloud systems. My focus is on building secure, efficient, and reliable platforms for education, healthcare, and business automation. Recently I have been building on an async FastAPI + React/TypeScript stack: the Andoza AI platform (web + Flutter mobile) and the V2 rewrites of the Gennis/Turon education systems.</p>
-
+<p>Python backend developer with over 5 years of commercial experience. I build and run FastAPI and Django services with PostgreSQL, Redis and Celery for education, telecom and booking products, from database design to deployment on Linux with Docker and Nginx. I currently lead the rewrite of two school management systems to FastAPI + React as Project Manager / Tech Lead.</p>
+<h2>Key Results</h2>
+<ul><li><b>Performance:</b> optimized PostgreSQL queries and APIs in the Gennis system, making P95 response time about 40% faster.</li><li><b>Data consistency:</b> found and fixed a race condition in attendance counters with an atomic <i>INSERT … ON CONFLICT DO NOTHING</i>.</li><li><b>Payments:</b> built payment webhooks with idempotent order processing for an internet provider (Sirius Telecom).</li><li><b>Testing:</b> main developer of a live learning platform (tech.gennis.uz) with 203 test files and CI in GitHub Actions.</li><li><b>Leadership:</b> split tasks, review code and coordinate the team rewriting the Turon and Gennis systems.</li></ul>
 <h2>Skills</h2>
-<dl class="skills">
-  <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Dart, SQL</dd>
-  <dt>Backend</dt><dd>FastAPI, Django, Flask, SQLAlchemy (async), Alembic, Pydantic, Celery, REST APIs (JWT/OTP), WebSocket, Aiogram, pytest</dd>
-  <dt>Frontend/Mobile</dt><dd>React, Vite, TanStack Router/Query, Zustand, Tailwind CSS, Flutter (Riverpod)</dd>
-  <dt>AI / LLM</dt><dd>LLM API integration (OpenAI, Gemini), real-time voice assistant over WebSocket (OpenAI Realtime / Gemini Live), AI-graded projects and AI mock interviews</dd>
-  <dt>Databases</dt><dd>PostgreSQL, PostGIS (geospatial data), Redis, SQLite</dd>
-  <dt>DevOps</dt><dd>Docker, Docker Compose, Nginx, Gunicorn, Ubuntu Server, systemd, Cloudflare DNS, SSL/TLS, GitHub Actions CI/CD, Git, Turborepo monorepo (pnpm), Sentry / structlog</dd>
-  <dt>Workflow</dt><dd>AI-assisted development (Claude Code); I own the architecture, code review and deployment</dd>
-</dl>
-
-<div class="two">
-  <div>
-    <h2>Languages</h2>
-    <p>English — B2 (Upper-Intermediate)<br>Russian — B1 (Intermediate)</p>
-  </div>
-  <div>
-    <h2>Certificates</h2>
+<dl class="skills"><dt>Backend</dt><dd>Python, FastAPI, Django, Flask, asyncio, SQLAlchemy (async), Alembic, Pydantic, REST APIs, WebSocket, Aiogram, pytest</dd><dt>Databases</dt><dd>PostgreSQL (schema design, migrations, query optimization), PostGIS (geospatial data), Redis, SQLite</dd><dt>Background jobs</dt><dd>Celery + Redis, scheduled tasks (Celery Beat, APScheduler)</dd><dt>Auth</dt><dd>JWT, OTP, Google/Apple sign-in, role-based access control (RBAC)</dd><dt>DevOps</dt><dd>Docker, Docker Compose, Nginx, Gunicorn, Ubuntu Server, systemd, GitHub Actions CI/CD, Git, SSL/TLS, Sentry / structlog</dd><dt>AI / LLM</dt><dd>LLM API integration (OpenAI, Gemini), tool calling, structured outputs, real-time voice (OpenAI Realtime / Gemini Live)</dd><dt>Frontend/Mobile</dt><dd>TypeScript, React, TanStack Router/Query, Tailwind CSS, Flutter</dd><dt>Workflow</dt><dd>AI-assisted development (Claude Code); I own the architecture, code review and deployment</dd></dl>
+<h2>Experience</h2>
+<div class="item"><div class="head"><span>Project Manager / Tech Lead — Turon V2 &amp; Gennis V2 (FastAPI + React rewrite)</span><span class="when">2026 – Present</span></div><ul><li>Lead the rewrite of two production systems (Flask and Django) to async FastAPI + React: requirements, task split, releases.</li><li>Review the team's code and contribute to both backend and frontend.</li></ul></div>
+<div class="item"><div class="head"><span>Lead Backend Engineer — Gennis Education Platform</span><span class="when">Nov 2021 – Present</span></div><ul><li>Designed APIs in Django and Flask for education centers with several branches.</li><li>Moved long operations and analytics to background jobs with Celery, Redis and PostgreSQL.</li><li>Built student progress tracking, group scheduling and teacher salary calculation.</li></ul></div>
+<div class="item"><div class="head"><span>IT Manager &amp; Backend Developer — Turon International School</span><span class="when">Sep 2019 – Present</span></div><ul><li>Built and maintain the school management system: registration, attendance, payments and reporting.</li><li>Joined student, teacher and finance data from separate departments in a single platform.</li><li>Run the servers, database optimization and regular backups.</li></ul></div>
+<div class="item"><div class="head"><span>Backend &amp; Bot Developer — CutZilla</span><span class="when">2023 – Present</span></div><ul><li>Built a multilingual Telegram booking bot in Aiogram: scheduling, reminders, ratings and an admin panel.</li><li>Added real-time notifications and Google Calendar sync.</li></ul></div>
+<h2>Selected Projects</h2>
+<div class="item"><div class="head"><span>Andoza AI — Home Renovation &amp; Room Design Platform (<a href="https://andozaai.uz">andozaai.uz</a>)</span><span class="when">2026 – Present</span></div><div class="stack">FastAPI · SQLAlchemy (async) · Alembic · Celery · PostgreSQL · Redis · React · TypeScript · Flutter · Docker Compose · Nginx</div><ul><li>Own product: async FastAPI backend with Celery/Redis jobs, OTP and Google/Apple sign-in, web and mobile clients.</li><li>Room cost estimate engine with live USD/UZS rates, PDF export and an AI assistant for questions.</li></ul></div>
+<div class="item"><div class="head"><span>Management V2 — Education Holding Platform (<a href="https://management.gennis.uz">management.gennis.uz</a>)</span><span class="when">2026 – Present</span></div><div class="stack">FastAPI · SQLAlchemy · Alembic · Celery · Redis · PostgreSQL · WebSocket · React</div><ul><li>Holding-level backend that syncs data with Gennis V2 and Turon V2: accounting, salaries, debts, tasks, staff.</li><li>Real-time AI voice assistant over WebSocket (OpenAI Realtime / Gemini Live).</li></ul></div>
+<div class="item"><div class="head"><span>Programming Platform — Student Programming Education (<a href="https://tech.gennis.uz">tech.gennis.uz</a>)</span><span class="when">2026</span></div><div class="stack">FastAPI (async) · SQLAlchemy 2.0 · WebSocket · APScheduler · React · pytest · GitHub Actions — <a href="https://github.com/Begzod10/programming_platform">GitHub</a></div><ul><li>Main developer: courses, interactive exercises, team projects and AI review of student work.</li></ul></div>
+<div class="item"><div class="head"><span>Sirius Telecom — ISP Backend &amp; Mobile API</span><span class="when">2025</span></div><div class="stack">Django · PostgreSQL · Redis · Celery · Docker · Nginx</div><ul><li>REST APIs for auth (JWT/OTP), plans, orders, usage and support tickets; payment webhooks.</li></ul></div>
+<div class="item"><div class="head"><span>Mahalla Development Platform — team project</span><span class="when">2026</span></div><div class="stack">FastAPI · PostgreSQL + PostGIS · React · Docker — <a href="https://github.com/Begzod10/mahalla_project">GitHub</a></div><ul><li>Geospatial data backend with role-based access control.</li></ul></div>
+<div class="item"><div class="head"><span>Other projects</span><span class="when">2026</span></div><ul><li><b>Interview Prep</b> (team): parses job postings and runs adaptive AI mock interviews; FastAPI, rate limiting.</li><li><b>Yoshlar Agentligi</b> (team): FastAPI backend, request-id middleware and scheduled database backups.</li><li><b>Life Tracker</b> (solo): FastAPI + Celery backend with React web and Flutter clients.</li></ul></div>
+<h2>Languages</h2>
+<p>English — B2 (Upper-Intermediate)<br>Russian — B1 (Intermediate)</p>
+<h2>Certificates</h2>
     <p><b>Crash Course on Python</b> — Google, Coursera (14.09.2020)<br>
     <span class="links">Verify: <a href="https://coursera.org/verify/VRNNFGXLZTVE">coursera.org/verify/VRNNFGXLZTVE</a></span><br>
     <b>Full Stack Development Track</b> — Udacity, One Million Uzbek Coders (September 2020)<br>
     <span class="links">Verify: <a href="https://confirm.udacity.com/XWK2WDKC">confirm.udacity.com/XWK2WDKC</a></span></p>
-  </div>
-</div>
-
-<h2>Experience</h2>
-<div class="item">
-  <div class="head"><span>Project Manager / Tech Lead — Turon V2 &amp; Gennis V2 (FastAPI + React rewrite)</span><span class="when">2026 – Present</span></div>
-  <ul>
-    <li>Lead the rewrite of the Turon and Gennis management systems: split and assign tasks across the team.</li>
-    <li>Review the team's code and keep the twin pnpm + Turborepo monorepos consistent.</li>
-    <li>Contribute code on backend and frontend (~260 of 1282 commits in Turon V2, ~337 of 1000 in Gennis V2).</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>IT Manager &amp; Backend Developer — Turon International School</span><span class="when">Sep 2019 – Present</span></div>
-  <ul>
-    <li>Developed and maintained complete education management systems for registration, attendance, payments, and reporting.</li>
-    <li>Automated workflows across departments — integrating student, teacher, and finance modules into a single platform.</li>
-    <li>Implemented server infrastructure, database optimization, and regular backups for high reliability and security.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Lead Backend Engineer — Gennis Education Platform</span><span class="when">Nov 2021 – Present</span></div>
-  <ul>
-    <li>Designed scalable APIs using Django and Flask for multi-branch educational centers.</li>
-    <li>Integrated Celery, Redis, and PostgreSQL to handle asynchronous tasks and data analytics pipelines.</li>
-    <li>Built modular systems for student performance tracking, group scheduling, and teacher salary calculation.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Backend &amp; Bot Developer — CutZilla</span><span class="when">2023 – Present</span></div>
-  <ul>
-    <li>Developed an intelligent Telegram bot for barbers and clients using Aiogram with multilingual support.</li>
-    <li>Implemented scheduling, booking, and rating systems with real-time notifications and Google Calendar sync.</li>
-    <li>Integrated SQLite and Redis storage with an admin panel for managing multiple stylists and client data.</li>
-  </ul>
-</div>
-
-<h2>Selected Projects</h2>
-<div class="item">
-  <div class="head"><span>Andoza AI — Home Renovation &amp; Room Design Platform (<a href="https://andozaai.uz">andozaai.uz</a>)</span><span class="when">2026 – Present</span></div>
-  <div class="stack">FastAPI · SQLAlchemy (async) · Alembic · Celery · PostgreSQL · Redis · React 18 · TypeScript · Vite PWA · React Three Fiber · Docker Compose · NGINX</div>
-  <ul>
-    <li>FastAPI backend with async SQLAlchemy, Alembic migrations and Celery/Redis jobs; phone OTP + password auth.</li>
-    <li>Deterministic room-cost (smeta) engine with live USD/UZS conversion, PDF export and an AI-assisted Q&amp;A drawer.</li>
-    <li>Browser 3D studio (walls, floors, wallpaper, furniture, lighting), shop/furniture catalog and craftsmen directory.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Andoza AI Mobile — Flutter App (Android &amp; iOS)</span><span class="when">2026 – Present</span></div>
-  <div class="stack">Flutter · Dart · Riverpod · go_router · Dio · Firebase · WebView</div>
-  <ul>
-    <li>Room measurement via wizard, sketch tool and iPhone LiDAR scan; 3D studio embedded in a WebView.</li>
-    <li>Google/Apple sign-in, Firebase push notifications and Crashlytics; Uzbek, Russian and English localization.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Management V2 — Education Holding Management Platform (<a href="https://management.gennis.uz">management.gennis.uz</a>)</span><span class="when">2026 – Present</span></div>
-  <div class="stack">FastAPI · SQLAlchemy · Alembic · Celery · Redis · PostgreSQL · WebSockets · React · TypeScript · shadcn/ui</div>
-  <ul>
-    <li>Holding-level backend over the shared management DB, syncing with Gennis V2 and Turon V2.</li>
-    <li>Accounting (overheads, salaries, debts), missions/task tracking, branch/staff management, parent portal, mobile API.</li>
-    <li>AI voice assistant over WebSockets (OpenAI Realtime / Gemini Live) and a Telegram bot.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Gennis V2 &amp; Turon V2 — FastAPI + React Rewrite</span><span class="when">2026 – Present</span></div>
-  <div class="stack">pnpm + Turborepo · FastAPI · SQLAlchemy 2.0 (async) · Pydantic v2 · Celery · React 19 · TypeScript · TanStack · Tailwind 4</div>
-  <ul>
-    <li>Team rewrite (I was Project Manager / Tech Lead) of the Gennis (Flask) and Turon (Django) systems as twin monorepos: FastAPI backend, React SPA, shared types package.</li>
-    <li>Students, teachers, groups, attendance, lesson plans, observations, timetables, finance and CRM; OpenAI-assisted scoring.</li>
-    <li>Live at <a href="https://v2.gennis.uz">v2.gennis.uz</a> and <a href="https://admin.tisedu.uz">admin.tisedu.uz</a>; Docker Compose behind NGINX.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Programming Platform — Student Programming Education (<a href="https://tech.gennis.uz">tech.gennis.uz</a>)</span><span class="when">2026</span></div>
-  <div class="stack">FastAPI (async) · SQLAlchemy 2.0 · WebSocket · APScheduler · aiogram · React 19 · C# / .NET · pytest · GitHub Actions — <a href="https://github.com/Begzod10/programming_platform">GitHub</a></div>
-  <ul>
-    <li>Main developer (~501 of 589 commits): courses, interactive exercises, AI-graded projects, team projects, gamification; 203 test files.</li>
-    <li>PcGuard: C# Windows service + sign-in shell that locks learning-center PCs by server rules (unit-tested, not yet rolled out).</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="head"><span>Life Tracker — solo project</span><span class="when">2026</span></div>
-  <div class="stack">FastAPI · SQLAlchemy · Alembic · Celery · React · Flutter · telebot</div>
-  <ul><li>Built alone end to end (300 commits): FastAPI backend with Celery and 35 Alembic migrations, React web and Flutter mobile clients.</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>Interview Prep — team project</span><span class="when">2026</span></div>
-  <div class="stack">FastAPI (async) · Alembic · LLM · React · TypeScript · Docker · Caddy/NGINX</div>
-  <ul><li>Parses job postings, measures skill level and runs adaptive AI mock interviews; 38 migrations, rate limiting and hardening tests (~38 of 123 commits mine).</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>Mahalla Development Platform — team project</span><span class="when">2026</span></div>
-  <div class="stack">FastAPI · PostgreSQL + PostGIS · React · TypeScript · Docker · NGINX — <a href="https://github.com/Begzod10/mahalla_project">GitHub</a></div>
-  <ul><li>FastAPI + PostGIS geospatial data backend with role-based access control (~40 of 73 commits mine).</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>Yoshlar Agentligi — team project</span><span class="when">2026</span></div>
-  <div class="stack">FastAPI · Alembic · Next.js · Docker · GitHub Actions</div>
-  <ul><li>FastAPI backend with 47 Alembic migrations, request-id middleware and a scheduled DB backup workflow (~107 of 599 commits mine).</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>Sirius Telecom — ISP Backend &amp; Mobile API</span><span class="when">2025</span></div>
-  <div class="stack">Django · PostgreSQL · Redis · Docker · NGINX · Celery</div>
-  <ul><li>REST APIs for auth (JWT/OTP), plans, orders, usage and support tickets; payment webhooks with idempotent order flows.</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>Gennis — Education Center Management System</span><span class="when">2021 – 2025</span></div>
-  <div class="stack">Flask · PostgreSQL · Docker · NGINX</div>
-  <ul><li>Modular platform for multi-branch centers; optimized PostgreSQL + Flask APIs (~40% faster P95); Dockerized with NGINX and CI/CD.</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>Turon — School Management Platform</span><span class="when">2024 – 2025</span></div>
-  <div class="stack">Django · PostgreSQL · Docker · NGINX · Redis</div>
-  <ul><li>Attendance, grading and payments with role-based dashboards; Django + PostgreSQL behind NGINX and CI/CD.</li></ul>
-</div>
-<div class="item">
-  <div class="head"><span>CutZilla — Barber Booking Telegram Bot</span><span class="when">2025</span></div>
-  <div class="stack">Aiogram · SQLAlchemy · PostgreSQL · Celery · Docker</div>
-  <ul><li>Booking with services, availability, real-time slots and reminders; Uzbek/Russian UX on an async stack.</li></ul>
-</div>
 </body>
 </html>
